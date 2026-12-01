@@ -1,0 +1,92 @@
+---
+import type { GetStaticPaths, Page } from 'astro'
+import type { CollectionEntry } from 'astro:content'
+
+import { Paginator } from 'astro-pure/components/pages'
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { Button } from 'astro-pure/user'
+import ColumnSwitcher from '@/components/ColumnSwitcher.astro'
+import PostPreview from '@/components/PostPreview.astro'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import config from '@/site-config'
+import { columnFor, columnMeta } from '@/lib/authorship'
+
+export const prerender = true
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const all = sortMDByDate(await getBlogCollection()) as CollectionEntry<'blog'>[]
+  const posts = all.filter((p) => columnFor(p.data.authorship) === 'human')
+  const counts = {
+    all: all.length,
+    human: all.filter((p) => columnFor(p.data.authorship) === 'human').length,
+    ai: all.filter((p) => columnFor(p.data.authorship) === 'ai').length
+  }
+  return paginate(posts, {
+    pageSize: config.content.blogPageSize,
+    props: { counts, total: posts.length }
+  })
+}) satisfies GetStaticPaths
+
+interface Props {
+  page: Page<CollectionEntry<'blog'>>
+  counts: Record<'all' | 'human' | 'ai', number>
+  total: number
+}
+
+const { page, counts, total } = Astro.props
+const meta = {
+  description: columnMeta.human.description,
+  title: '人工执笔'
+}
+
+const paginationProps = {
+  ...(page.url.prev && {
+    prevUrl: {
+      text: '← 上一页',
+      url: page.url.prev
+    }
+  }),
+  ...(page.url.next && {
+    nextUrl: {
+      text: '下一页 →',
+      url: page.url.next
+    }
+  })
+}
+---
+
+<PageLayout {meta}>
+  <Button title='返回' href='/blog/' variant='back' />
+  <main class='mt-6 lg:mt-10'>
+    <div id='content-header' class='animate'>
+      <h1 class='mb-3 mt-6 text-3xl font-medium sm:mt-10'>人工执笔</h1>
+      <p class='mb-4 max-w-[65ch] text-sm text-muted-foreground'>
+        {columnMeta.human.description}
+      </p>
+      <ColumnSwitcher current='human' {counts} class='mb-4' />
+    </div>
+
+    <section aria-label='人工执笔文章列表' class='animate' id='content'>
+      <div class='mb-3 flex flex-col justify-between text-sm sm:mb-5 sm:flex-row'>
+        <span class='text-muted-foreground'>
+          第 {page.currentPage} 页 · 共 {total} 篇，本页 {page.data.length} 篇
+        </span>
+        <a aria-label='查看全部文章' href='/blog/' data-astro-prefetch>
+          查看全部 →
+        </a>
+      </div>
+      {
+        page.data.length === 0 ? (
+          <p class='text-sm text-muted-foreground'>这个栏目还没有文章。</p>
+        ) : (
+          <ul class='flex flex-col gap-y-4 text-start'>
+            {page.data.map((post) => (
+              <PostPreview post={post} detailed />
+            ))}
+          </ul>
+        )
+      }
+      <Paginator {...paginationProps} />
+    </section>
+  </main>
+</PageLayout>

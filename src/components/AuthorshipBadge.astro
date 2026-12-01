@@ -1,0 +1,28 @@
+---
+import { authorshipMeta, type Authorship } from '@/lib/authorship'
+import { cn } from 'astro-pure/utils'
+
+interface Props {
+  authorship: Authorship
+  link?: boolean
+  class?: string
+}
+
+const { authorship, link = false, class: className } = Astro.props
+const meta = authorshipMeta[authorship]
+const Tag = link ? 'a' : 'span'
+const tagProps = link ? { href: '/columns/#labels' } : {}
+---
+
+<Tag
+  {...tagProps}
+  class={cn(
+    'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-xs leading-4 no-underline',
+    meta.className,
+    className
+  )}
+  title={meta.description}
+>
+  <span class='size-1.5 rounded-full bg-current opacity-60'></span>
+  {meta.badge}
+</Tag>

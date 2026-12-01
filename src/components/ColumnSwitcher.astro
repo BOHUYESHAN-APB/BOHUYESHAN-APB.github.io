@@ -1,0 +1,39 @@
+---
+import { cn } from 'astro-pure/utils'
+
+type ColumnKey = 'all' | 'human' | 'ai'
+
+interface Props {
+  current: ColumnKey
+  counts: Record<ColumnKey, number>
+  class?: string
+}
+
+const { current, counts, class: className } = Astro.props
+const items = [
+  { key: 'all', label: '全部', href: '/blog/' },
+  { key: 'human', label: '人工执笔', href: '/human/' },
+  { key: 'ai', label: 'AI 执笔', href: '/ai-written/' }
+] as const
+---
+
+<nav aria-label='按写作方式筛选' class={cn('flex flex-wrap items-center gap-2 text-sm', className)}>
+  {
+    items.map((item) => (
+      <a
+        href={item.href}
+        class={cn(
+          'rounded-full border px-3 py-1 no-underline transition-colors hover:bg-muted',
+          current === item.key
+            ? 'border-primary/30 bg-primary/10 text-primary'
+            : 'text-muted-foreground'
+        )}
+        aria-current={current === item.key ? 'page' : undefined}
+        data-astro-prefetch
+      >
+        {item.label}
+        <span class='ms-1 text-xs opacity-70'>{counts[item.key]}</span>
+      </a>
+    ))
+  }
+</nav>

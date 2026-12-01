@@ -1,0 +1,154 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
+
+import { getBlogCollection, sortMDByDate } from 'astro-pure/server'
+import { Button, Icon, Label } from 'astro-pure/user'
+import PageLayout from '@/layouts/BaseLayout.astro'
+import PostPreview from '@/components/PostPreview.astro'
+import Section from '@/components/home/Section.astro'
+import config from '@/site-config'
+import { columnMeta } from '@/lib/authorship'
+
+const MAX_POSTS = 8
+const allPosts = (await getBlogCollection()) as CollectionEntry<'blog'>[]
+const homePosts = allPosts.filter((p) => !p.data.tags.includes('职场'))
+const allPostsByDate = [...(sortMDByDate(homePosts) as CollectionEntry<'blog'>[])]
+  .sort((a, b) => Number(!!b.data.pinned) - Number(!!a.data.pinned))
+  .slice(0, MAX_POSTS)
+
+const humanCount = allPosts.filter((p) => p.data.authorship === 'human').length
+const aiCount = allPosts.filter((p) => p.data.authorship === 'ai-written').length
+const humanLatest = sortMDByDate(
+  homePosts.filter((p) => p.data.authorship === 'human')
+) as CollectionEntry<'blog'>[]
+const aiLatest = sortMDByDate(
+  homePosts.filter((p) => p.data.authorship === 'ai-written')
+) as CollectionEntry<'blog'>[]
+const columnCards = [
+  { meta: columnMeta.human, count: humanCount, latest: humanLatest.slice(0, 3) },
+  { meta: columnMeta.ai, count: aiCount, latest: aiLatest.slice(0, 3) }
+]
+
+const imagePath = config.logo.src
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/*.{jpeg,jpg,png,gif,avif,webp}'
+)
+if (!images[imagePath])
+  throw new Error(
+    `"${imagePath}" does not exist in glob: "src/assets/*.{jpeg,jpg,png,gif,avif,webp}"`
+  )
+---
+
+<PageLayout
+  meta={{
+    title: 'Home',
+    description:
+      '生物技术本科出身，做 AI 工程 × 生物信息交叉。记录数据管线、模型、Agent 与工具链的项目实现和跨专业路径；项目与核验锚点见 GitHub。'
+  }}
+  highlightColor='#659EB9'
+>
+  <main class='flex w-full flex-col items-center'>
+    <section class='animate mb-10 flex flex-col items-center gap-y-7' id='content-header'>
+      <Image
+        src={images[imagePath]()}
+        alt={config.logo.alt || 'Profile'}
+        class='h-28 w-auto rounded-full border p-1'
+        loading='eager'
+        fetchpriority='high'
+      />
+
+      <div class='flex flex-col items-center gap-y-4'>
+        <h1 class='text-3xl font-medium'>{config.author}</h1>
+        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
+          <Label
+            title='GitHub'
+            as='a'
+            href='https://github.com/BOHUYESHAN-APB'
+            target='_blank'
+          >
+            <Icon name='github' class='size-5' slot='icon' />
+          </Label>
+        </div>
+      </div>
+    </section>
+
+    <div id='content' class='animate flex flex-col gap-y-10 md:w-4/5 lg:w-5/6'>
+      <Section title='关于'>
+        <p class='text-muted-foreground'>
+          生物技术专业出身，受过编程训练（Python / Java）。做的事一直围绕一个问题：生物学的问题，能不能用工程和 AI 做成可用的东西。做过荞麦种子品质识别、菌落计数、Bio-SDK 生信工具链、Linxira OS，也用真实果蝇连接组仿真过两只大脑下五子棋。
+        </p>
+        <p class='mt-3 text-muted-foreground'>
+          记录 AI 工程与生物信息的交叉工作：数据管线、模型、Agent、工具链，以及跨专业时真正卡住的地方。
+        </p>
+        <p class='mt-5 border-t pt-4 text-sm text-muted-foreground'>
+          🧭 项目与核验：<a class='underline underline-offset-4' href='https://github.com/BOHUYESHAN-APB'>github.com/BOHUYESHAN-APB</a> ｜ AI 背调：<a class='underline underline-offset-4' href='/llms.txt'>/llms.txt</a>
+        </p>
+        <Button title='了解更多' class='w-fit self-end' href='/about/' variant='ahead' />
+      </Section>
+
+      <Section title='栏目'>
+        <p class='text-muted-foreground'>
+          按<strong>正文执笔人</strong>分栏；配图、排版等配套素材不计入执笔方式。
+        </p>
+        <div class='mt-2 grid gap-4 md:grid-cols-2'>
+          {
+            columnCards.map(({ meta: item, count, latest }) => (
+              <div class='flex flex-col gap-2 rounded-2xl border bg-background p-5'>
+                <div class='flex items-center justify-between gap-3'>
+                  <a
+                    href={item.href}
+                    class='text-lg font-medium no-underline transition-colors hover:text-primary'
+                    data-astro-prefetch
+                  >
+                    {item.label}
+                  </a>
+                  <span class='text-sm text-muted-foreground'>{count} 篇</span>
+                </div>
+                <p class='text-sm text-muted-foreground'>{item.description}</p>
+                {
+                  latest.length > 0 ? (
+                    <ul class='mt-1 flex flex-col gap-1 text-sm'>
+                      {latest.map((p) => (
+                        <li>
+                          <a href={`/${p.id}/`} class='line-clamp-1 hover:underline'>
+                            {p.data.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p class='mt-1 text-sm text-muted-foreground'>还没有文章。</p>
+                  )
+                }
+                <a
+                  href={item.href}
+                  class='mt-1 text-sm text-primary no-underline hover:underline'
+                  data-astro-prefetch
+                >
+                  进入栏目 →
+                </a>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      {
+        allPostsByDate.length > 0 && (
+          <Section title='最新文章'>
+            <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+              {allPostsByDate.map((p) => (
+                <li class='flex flex-col gap-x-2 sm:flex-row'>
+                  <PostPreview post={p} />
+                </li>
+              ))}
+            </ul>
+            <Button title='更多文章' class='w-fit self-end' href='/blog/' variant='ahead' />
+          </Section>
+        )
+      }
+    </div>
+  </main>
+</PageLayout>

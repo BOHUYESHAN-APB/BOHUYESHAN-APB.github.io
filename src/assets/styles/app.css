@@ -1,0 +1,113 @@
+/* Theme */
+:root {
+  /* Primary */
+  --primary: 200 29% 45%;
+  /* Foreground */
+  --foreground: 240 10% 3.9%;
+  --muted-foreground: 240 3.8% 28.1%;
+  /* Background */
+  --background: 210 33% 99%;
+  --muted: 240 4.8% 96%;
+  --card: 0 0% 90%;
+
+  /* Basic */
+  --border: 240 5.9% 88%;
+  --input: 240 5.9% 90%;
+  --ring: 240 5.9% 10%;
+  --radius: 0.5rem;
+
+  /* AI 校订标注 */
+  --ai-fix: 0 72% 45%;
+}
+.dark {
+  /* Primary */
+  --primary: 195 95% 85%;
+  /* Foreground */
+  --foreground: 0 0% 98%;
+  --muted-foreground: 240 5% 74.9%;
+  /* Background */
+  --background: 240 20.54% 5.2%;
+  --muted: 240 5.9% 13%;
+  --card: 240 3.7% 24.9%;
+
+  /* Basic */
+  --border: 240 3.7% 22.9%;
+  --input: 240 3.7% 17.9%;
+  --ring: 240 4.9% 83.9%;
+
+  /* AI 校订标注 */
+  --ai-fix: 0 84% 68%;
+}
+:root {
+  --un-default-border-color: hsl(var(--border) / 1);
+}
+html.dark {
+  color-scheme: dark;
+}
+
+/* Global */
+a {
+  transition: color 0.2s ease;
+  &:hover {
+    color: hsl(var(--primary) / var(--un-text-opacity, 1));
+  }
+}
+
+/* 阅读排版：正文比默认 16px 略大，行高更松，中文断行更严格 */
+#content.prose {
+  font-size: 17px;
+  line-height: 1.85;
+  color: hsl(var(--foreground) / 0.9);
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  #content.prose {
+    font-size: 18px;
+    line-height: 1.9;
+  }
+}
+#content.prose > p,
+#content.prose li {
+  line-height: inherit;
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* AI 校订标注：原文划线，建议以小字显示在正下方 */
+.ai-fix {
+  display: inline-block;
+  vertical-align: top;
+  max-width: 100%;
+  line-height: 1.35;
+}
+.ai-fix .ai-fix-original {
+  display: block;
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--ai-fix) / 0.75);
+  text-decoration-thickness: 1px;
+}
+.ai-fix .ai-fix-note {
+  display: block;
+  margin: 0.1rem 0 0;
+  color: hsl(var(--ai-fix));
+  font-size: 0.9em;
+  line-height: 1.55;
+}
+.ai-fix-block {
+  margin: 1.25rem 0;
+  padding-left: 0.9rem;
+  border-left: 2px solid hsl(var(--ai-fix) / 0.5);
+}
+.ai-fix-block .ai-fix-original {
+  color: hsl(var(--muted-foreground));
+  text-decoration: line-through;
+  text-decoration-color: hsl(var(--ai-fix) / 0.7);
+  text-decoration-thickness: 1px;
+}
+.ai-fix-block .ai-fix-note {
+  margin-top: 0.35rem;
+  color: hsl(var(--ai-fix));
+  font-size: 0.95em;
+  line-height: 1.7;
+}

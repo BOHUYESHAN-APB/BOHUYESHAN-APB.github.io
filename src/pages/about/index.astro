@@ -1,0 +1,86 @@
+---
+import PageLayout from '@/layouts/CommonPage.astro'
+
+const headings = [
+  { depth: 2, slug: 'who', text: '关于我' },
+  { depth: 2, slug: 'route', text: '技术路线' },
+  { depth: 2, slug: 'content', text: '写什么' },
+  { depth: 2, slug: 'about-blog', text: '关于本站' }
+]
+---
+
+<PageLayout title='关于' {headings}>
+  <h2 id='who'>关于我</h2>
+  <p>
+    生物技术专业出身，受过编程训练，主力语言 Python 和 Java。走的是 AI 工程与生物信息的交叉开发：把生物学的问题拆成数据、模型、工具链和可交付的系统。
+  </p>
+  <p>
+    这里不写就业咨询；写的是项目、方法和跨专业时真正卡住的地方。跨专业不是标签，是每天要解决的具体问题——数据从哪来、模型怎么接、结果怎么验证、工具怎么让人用起来。
+  </p>
+
+  <h2 id='route'>技术路线</h2>
+  <p>
+    所有项目都沿同一条线生长：<strong>从生物学的问题出发，用工程把答案做出来，再让 AI 把这条管线放大</strong>。
+  </p>
+  <ul>
+    <li>
+      <strong>生物学问题</strong>：荞麦种子品质识别（
+      <a href='https://github.com/BOHUYESHAN-APB/Buckwheat-seed-quality' target='_blank' rel='noopener noreferrer'>Buckwheat-seed-quality</a>
+      ）、CNN 菌落计数（
+      <a href='https://github.com/BOHUYESHAN-APB/CNN-MicroAI-Colony' target='_blank' rel='noopener noreferrer'>CNN-MicroAI-Colony</a>
+      ）、农业场景的 Agent 尝试（
+      <a href='https://github.com/BOHUYESHAN-APB/MicroAGI-Agri' target='_blank' rel='noopener noreferrer'>MicroAGI-Agri</a>
+      ）——领域直觉在这里长出来
+    </li>
+    <li>
+      <strong>Linxira OS</strong>：面向科研工作站的 Arch Linux
+      独立发行版——离线可安装 ISO、自建签名软件仓库、可复现构建，仓库在
+      <a href='https://github.com/orgs/Linxira-OS/repositories' target='_blank' rel='noopener noreferrer'>Linxira-OS 组织</a>
+    </li>
+    <li>
+      <strong>生信工具链</strong>：
+      <a href='https://github.com/orgs/Linxira-OS/repositories' target='_blank' rel='noopener noreferrer'>linxira-bio-sdk</a>
+      ——本地优先的生信 SDK，原生 GUI、CLI 与 Agent 技能，博客里有完整的拆解系列
+    </li>
+    <li>
+      <strong>Coding Agent 发行版</strong>：
+      <a href='https://github.com/orgs/Linxira-OS/repositories' target='_blank' rel='noopener noreferrer'>linxira-zeta</a>
+      ——基于 OMP 的 coding agent 发行版，维护上游、压缓存、接 Rust，博客里有拆 Zeta 系列
+    </li>
+    <li>
+      <strong>AI for Science</strong>：
+      <a href='https://github.com/BOHUYESHAN-APB/flygo' target='_blank' rel='noopener noreferrer'>flygo</a>
+      ——用 MaleCNS v1.0
+      真实连接组（166,700 个神经元、2558 万突触）仿真两只果蝇大脑下五子棋，博客里有完整的设计与实现
+    </li>
+  </ul>
+
+  <h2 id='content'>写什么</h2>
+  <ul>
+    <li>生物信息工程：群体遗传、重测序、蛋白质方向，完整管线与图表语言，留下可复现的细节和代码</li>
+    <li>AI 工程：Agent 工作流、模型接入与工具链，把模型能力接进生物领域的真实流程</li>
+    <li>跨专业路径：从生物技术到 AI 开发，记录实际做过的项目、踩过的坑和失败</li>
+  </ul>
+  <p>文章按项目和研究推进，不追新闻节奏；每篇尽量留下可复现的路径、数据和代码。</p>
+
+  <h2 id='about-blog'>关于本站</h2>
+  <p>
+    文章按正文执笔人分两栏：<a href='/human/'>人工执笔</a>（正文由作者写定，配图等配套素材可使用 AI 生成）与
+    <a href='/ai-written/'>AI 执笔</a>（正文由 AI 按人工定制的方向与要求写定，人负责定方向与验收）。
+    <a href='/columns/'>栏目说明 →</a>
+  </p>
+  <p>
+    2026-08 之前的旧文章已下线；当前站点只保留重写后的文章与项目记录。
+  </p>
+  <p>
+    本站由 <a href='https://astro.build/' target='_blank' rel='noopener noreferrer'>Astro</a> +
+    <a
+      href='https://github.com/cworld1/astro-theme-pure'
+      target='_blank'
+      rel='noopener noreferrer'>Astro Theme Pure</a
+    > 深度定制：根级日期 URL、本地覆盖组件、纯静态构建、无跟踪脚本。GitHub 仓库：
+    <a href='https://github.com/BOHUYESHAN-APB' target='_blank' rel='noopener noreferrer'
+      >BOHUYESHAN-APB</a
+    >。
+  </p>
+</PageLayout>

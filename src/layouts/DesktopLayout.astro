@@ -1,0 +1,24 @@
+---
+import type { SiteMeta } from 'astro-pure/types'
+
+import BaseHead from '@/components/BaseHead.astro'
+import config from '@/site-config'
+import '@/assets/styles/global.css'
+import '@/assets/styles/app.css'
+
+interface Props {
+  meta: SiteMeta
+}
+
+const { meta } = Astro.props
+---
+
+<html lang={config.locale.lang} class='dark'>
+  <head>
+    <BaseHead {...meta} />
+    <meta name='theme-color' content='#070b14' />
+  </head>
+  <body class='kd-body'>
+    <slot />
+  </body>
+</html>
