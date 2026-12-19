@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900"
+     font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+  <defs>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#22c55e"/>
+    </marker>
+    <marker id="arrowRed" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#ef4444"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="900" fill="#0b1220"/>
+
+  <text x="600" y="52" text-anchor="middle" fill="#f8fafc" font-size="36" font-weight="800">
+    当领导把“战术指挥”理解成“许愿”
+  </text>
+  <text x="600" y="86" text-anchor="middle" fill="#94a3b8" font-size="18">
+    CS:GO / Dust2 默认夹A：一眼看懂谁干什么
+  </text>
+
+  <!-- 左栏：正经指挥 -->
+  <rect x="40" y="120" width="540" height="640" rx="18" fill="#0f172a" stroke="#22c55e" stroke-width="3"/>
+  <text x="70" y="160" fill="#22c55e" font-size="24" font-weight="700">正经指挥：战术板</text>
+
+  <!-- 简化地图 -->
+  <g transform="translate(70,180)">
+    <rect x="0" y="0" width="480" height="190" rx="10" fill="#111827" stroke="#334155"/>
+
+    <rect x="350" y="20" width="100" height="60" rx="8" fill="#14532d" stroke="#22c55e"/>
+    <text x="400" y="57" text-anchor="middle" fill="#bbf7d0" font-size="24" font-weight="700">A点</text>
+
+    <rect x="25" y="120" width="95" height="50" rx="8" fill="#3f2a1d" stroke="#f59e0b"/>
+    <text x="72" y="152" text-anchor="middle" fill="#fde68a" font-size="20" font-weight="700">B区</text>
+
+    <rect x="225" y="20" width="45" height="150" rx="8" fill="#1e293b" stroke="#475569"/>
+    <text x="247" y="102" text-anchor="middle" fill="#cbd5e1" font-size="16">中</text>
+
+    <path d="M120 155 L350 60" stroke="#22c55e" stroke-width="4" stroke-dasharray="8 6"/>
+    <text x="205" y="95" fill="#86efac" font-size="16">A大</text>
+
+    <path d="M270 70 L340 70" stroke="#22c55e" stroke-width="3" marker-end="url(#arrowGreen)"/>
+    <path d="M120 125 L220 110" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 4"/>
+    <text x="135" y="112" fill="#fcd34d" font-size="14">佯攻</text>
+  </g>
+
+  <text x="70" y="420" fill="#e2e8f0" font-size="20" font-weight="700">分工与协同：</text>
+  <text x="90" y="452" fill="#cbd5e1" font-size="18">• A大：突破手 + 补枪手，先烟后闪</text>
+  <text x="90" y="484" fill="#cbd5e1" font-size="18">• 中路：控中夹A，盯警家/短箱</text>
+  <text x="90" y="516" fill="#cbd5e1" font-size="18">• B区：1人佯攻牵制，别真送</text>
+  <text x="90" y="548" fill="#cbd5e1" font-size="18">• 自由人：断后看屁股，防绕后</text>
+  <text x="90" y="580" fill="#cbd5e1" font-size="18">• 道具：A大烟、过点闪、警家烟</text>
+  <text x="90" y="612" fill="#cbd5e1" font-size="18">• 节点：1:30控中，1:00爆A</text>
+  <text x="90" y="644" fill="#cbd5e1" font-size="18">• 异常：遇狙先报，不硬冲</text>
+
+  <!-- 右栏：许愿式领导 -->
+  <rect x="620" y="120" width="540" height="640" rx="18" fill="#1f2937" stroke="#ef4444" stroke-width="3"/>
+  <text x="650" y="160" fill="#ef4444" font-size="24" font-weight="700">许愿式领导：我只说目标</text>
+
+  <rect x="650" y="180" width="480" height="105" rx="18" fill="#7f1d1d" stroke="#ef4444"/>
+  <text x="890" y="225" text-anchor="middle" fill="#fee2e2" font-size="30" font-weight="800">15:00前拿下A点。</text>
+  <text x="890" y="260" text-anchor="middle" fill="#fecaca" font-size="18">怎么打？不说。谁去？你看着办。</text>
+
+  <text x="650" y="330" fill="#f8fafc" font-size="20" font-weight="700">员工想问：</text>
+  <text x="670" y="365" fill="#e5e7eb" font-size="19">谁突破？</text>
+  <text x="850" y="365" fill="#e5e7eb" font-size="19">谁补枪？</text>
+  <text x="670" y="400" fill="#e5e7eb" font-size="19">谁给闪？</text>
+  <text x="850" y="400" fill="#e5e7eb" font-size="19">谁断后？</text>
+  <text x="670" y="435" fill="#e5e7eb" font-size="19">经济呢？</text>
+  <text x="850" y="435" fill="#e5e7eb" font-size="19">对面几个？</text>
+  <text x="670" y="470" fill="#e5e7eb" font-size="19">B区佯攻吗？</text>
+  <text x="850" y="470" fill="#e5e7eb" font-size="19">异常找谁？</text>
+
+  <rect x="650" y="510" width="480" height="85" rx="16" fill="#111827" stroke="#ef4444"/>
+  <text x="890" y="545" text-anchor="middle" fill="#fca5a5" font-size="22" font-weight="700">
+    “别问，执行。我只看结果。”
+  </text>
+  <text x="890" y="575" text-anchor="middle" fill="#f87171" font-size="16">
+    —— 然后把“怎么打”全甩给员工
+  </text>
+
+  <text x="650" y="640" fill="#fbbf24" font-size="18" font-weight="700">结果：</text>
+  <text x="670" y="672" fill="#fde68a" font-size="18">赢了：领导指挥有方</text>
+  <text x="670" y="704" fill="#fde68a" font-size="18">输了：执行力不行</text>
+
+  <!-- 底部结论 -->
+  <rect x="40" y="790" width="1120" height="70" rx="14" fill="#111827" stroke="#fbbf24" stroke-width="2"/>
+  <text x="600" y="832" text-anchor="middle" fill="#fef3c7" font-size="21" font-weight="700">
+    指挥意图 ≠ 手把手教；但至少要有：目标 / 边界 / 资源 / 协同 / 节点 / 验收
+  </text>
+</svg>

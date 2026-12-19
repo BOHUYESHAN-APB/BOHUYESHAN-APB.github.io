@@ -1,0 +1,258 @@
+/* Home liquid-glass layer.
+   Backgrounds: Pexels free license (see public/images/home/README.md).
+   Keep the expensive blur to the small header; large panels use static
+   translucent gradients so scrolling/loading stays cheap. */
+body.home-liquid {
+  --site-bg-image: url('/images/home/bg-dark.webp');
+  background: transparent !important;
+}
+
+body.home-liquid .site-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 14% 8%, hsl(199 76% 52% / 0.2), transparent 36%),
+    radial-gradient(ellipse at 86% 12%, hsl(258 66% 60% / 0.14), transparent 40%),
+    linear-gradient(145deg, #07101a 0%, #0b1522 46%, #060a11 100%);
+}
+
+body.home-liquid .site-backdrop__photo {
+  position: absolute;
+  inset: 0;
+  background-image: var(--site-bg-image, none);
+  background-position: center;
+  background-size: cover;
+  opacity: 0.9;
+}
+
+body.home-liquid .site-backdrop__photo::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(5 9 16 / 0.2), rgb(5 9 16 / 0.36)),
+    radial-gradient(ellipse at center, transparent 28%, rgb(4 7 12 / 0.38) 100%);
+  content: '';
+}
+
+/* Only the small header keeps a real backdrop blur. */
+body.home-liquid header-component {
+  border-color: rgb(255 255 255 / 0.16);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.035));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 16px 44px rgb(0 0 0 / 0.16);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  backdrop-filter: blur(14px) saturate(145%);
+}
+
+body.home-liquid #content-header,
+body.home-liquid #content > section {
+  position: relative;
+  border: 1px solid transparent;
+  border-radius: 1.75rem;
+  background:
+    linear-gradient(145deg, rgb(8 14 23 / 0.58), rgb(12 20 31 / 0.34) 46%, rgb(8 14 23 / 0.5)) padding-box,
+    linear-gradient(135deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 28%, rgb(255 255 255 / 0.1) 68%, rgb(255 255 255 / 0.3)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.18),
+    inset 0 -1px 0 rgb(0 0 0 / 0.2),
+    0 22px 70px rgb(0 0 0 / 0.16);
+  overflow: hidden;
+}
+
+body.home-liquid #content-header {
+  width: min(100%, 52rem);
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1.25rem, 4vw, 3rem);
+}
+
+body.home-liquid #content > section {
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+body.home-liquid #content-header::before,
+body.home-liquid #content > section::before {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.18), transparent 22%, transparent 76%, rgb(255 255 255 / 0.07));
+  content: '';
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+body.home-liquid #content > section > * {
+  position: relative;
+  z-index: 1;
+}
+
+body.home-liquid .glass-card {
+  border-color: rgb(255 255 255 / 0.14);
+  background: rgb(6 12 20 / 0.34);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+
+body.home-liquid .nav-about__panel {
+  border-color: rgb(255 255 255 / 0.16);
+  background: rgb(10 16 26 / 0.94);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 18px 50px rgb(0 0 0 / 0.28);
+}
+
+body.home-liquid .site-splash {
+  background:
+    radial-gradient(circle at 50% 16%, rgb(158 199 222 / 0.13), transparent 30%),
+    linear-gradient(180deg, rgb(4 6 11 / 0.88), rgb(4 6 11 / 0.96));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.site-splash__frame {
+  width: min(100%, 50rem);
+  padding: clamp(1.5rem, 4vw, 2.8rem);
+  border: 1px solid transparent;
+  border-radius: 2rem;
+  background:
+    linear-gradient(145deg, rgb(8 13 22 / 0.66), rgb(8 13 22 / 0.48) 48%, rgb(8 13 22 / 0.6)) padding-box,
+    linear-gradient(135deg, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0.06) 30%, rgb(255 255 255 / 0.1) 70%, rgb(255 255 255 / 0.3)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 28px 90px rgb(0 0 0 / 0.24);
+}
+
+.site-splash__title {
+  text-shadow: 0 0 3.5rem rgb(243 238 228 / 0.14);
+}
+
+/* Light theme: pale frost instead of the dark ice cave. */
+html:not(.dark) body.home-liquid {
+  --site-bg-image: url('/images/home/bg-light.webp');
+}
+
+html:not(.dark) body.home-liquid .site-backdrop {
+  background:
+    radial-gradient(ellipse at 14% 8%, hsl(199 76% 72% / 0.34), transparent 36%),
+    radial-gradient(ellipse at 86% 12%, hsl(258 66% 78% / 0.28), transparent 40%),
+    linear-gradient(145deg, #edf5fa 0%, #e5eef7 46%, #f4f7fb 100%);
+}
+
+html:not(.dark) body.home-liquid .site-backdrop__photo {
+  opacity: 0.66;
+}
+
+html:not(.dark) body.home-liquid .site-backdrop__photo::after {
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.34), rgb(255 255 255 / 0.24)),
+    radial-gradient(ellipse at center, transparent 28%, rgb(255 255 255 / 0.4) 100%);
+}
+
+html:not(.dark) body.home-liquid header-component {
+  border-color: rgb(22 37 53 / 0.12);
+  background: linear-gradient(135deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.34));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 16px 44px rgb(34 52 76 / 0.1);
+}
+
+html:not(.dark) body.home-liquid #content-header,
+html:not(.dark) body.home-liquid #content > section {
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.76), rgb(255 255 255 / 0.46) 46%, rgb(255 255 255 / 0.64)) padding-box,
+    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(22 37 53 / 0.05) 28%, rgb(255 255 255 / 0.5) 68%, rgb(22 37 53 / 0.1)) border-box;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    inset 0 -1px 0 rgb(22 37 53 / 0.05),
+    0 22px 70px rgb(34 52 76 / 0.1);
+}
+
+html:not(.dark) body.home-liquid #content-header::before,
+html:not(.dark) body.home-liquid #content > section::before {
+  background: linear-gradient(115deg, rgb(255 255 255 / 0.74), transparent 22%, transparent 76%, rgb(255 255 255 / 0.4));
+}
+
+html:not(.dark) body.home-liquid .glass-card {
+  border-color: rgb(22 37 53 / 0.12);
+  background: rgb(255 255 255 / 0.54);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.72);
+}
+
+html:not(.dark) body.home-liquid .nav-about__panel {
+  border-color: rgb(22 37 53 / 0.14);
+  background: rgb(248 252 255 / 0.96);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.9),
+    0 18px 50px rgb(34 52 76 / 0.14);
+}
+
+@media (max-width: 639px) {
+  body.home-liquid #content-header,
+  body.home-liquid #content > section,
+  .site-splash__frame {
+    border-radius: 1.25rem;
+  }
+}
+
+/* Keep the header and its icon controls on one corner language.
+   The theme currently changes the dark-mode button from 6px to 12px
+   after the banner shrinks, which reads as a broken arc. */
+header-component,
+header-component #toggleDarkMode,
+header-component #toggleMenu {
+  border-radius: 0.75rem !important;
+}
+
+
+/* Keep the banner width stable while scrolling; only its surface changes. */
+@media (min-width: 800px) {
+  header-component.not-top {
+    margin-inline: 0 !important;
+  }
+}
+
+/* Welcome: the galaxy is drawn with static CSS, not WebGL. */
+.site-splash__stars {
+  opacity: 0.9;
+  animation: none;
+  background-image:
+    radial-gradient(circle at 12% 24%, rgb(255 255 255 / 0.9) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 78% 18%, rgb(255 255 255 / 0.7) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 36% 74%, rgb(255 255 255 / 0.65) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 88% 62%, rgb(255 255 255 / 0.8) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 54% 44%, rgb(158 199 222 / 0.9) 0 1px, transparent 2px),
+    radial-gradient(circle at 8% 58%, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 67% 84%, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 30% 12%, rgb(255 255 255 / 0.55) 0 1px, transparent 1.6px);
+}
+
+.site-splash__stars::before {
+  opacity: 0.8;
+}
+
+.site-splash__galaxy {
+  width: min(100vw, 78rem);
+  opacity: 0.95;
+  filter: blur(10px);
+  animation: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgb(158 199 222 / 0.3), transparent 16%),
+    conic-gradient(from 210deg, transparent 0 28%, rgb(158 199 222 / 0.22) 38%, transparent 46%, rgb(255 184 118 / 0.09) 60%, transparent 70%, rgb(158 199 222 / 0.16) 82%, transparent 92%);
+}
+
+.site-splash__flare {
+  opacity: 0.9;
+}
+
+/* Less white fill in light mode so the frost remains visible through the glass. */
+html:not(.dark) body.home-liquid #content-header,
+html:not(.dark) body.home-liquid #content > section {
+  background:
+    linear-gradient(145deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.38) 46%, rgb(255 255 255 / 0.58)) padding-box,
+    linear-gradient(135deg, rgb(255 255 255 / 0.94), rgb(22 37 53 / 0.05) 28%, rgb(255 255 255 / 0.5) 68%, rgb(22 37 53 / 0.1)) border-box;
+}
+
+html:not(.dark) body.home-liquid .glass-card {
+  background: rgb(255 255 255 / 0.46);
+}

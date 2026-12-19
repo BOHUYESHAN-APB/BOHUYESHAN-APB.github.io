@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-13T12:04:00.123Z",
+  "asOf": "2026-12-13",
+  "sources": {
+    "os": "https://raw.githubusercontent.com/Linxira-OS/Linxira-OS.github.io/master/src/data/releases.json",
+    "bio": "https://raw.githubusercontent.com/Linxira-OS/Linxira-OS.github.io/master/src/data/bio-sdk.json",
+    "zeta": "https://api.github.com/repos/Linxira-OS/linxira-zeta/releases/latest",
+    "flygoReport": "https://raw.githubusercontent.com/BOHUYESHAN-APB/flygo/main/prepare_report.json",
+    "flygoCommit": "https://api.github.com/repos/BOHUYESHAN-APB/flygo/commits/main"
+  },
+  "os": {
+    "label": "2026.12.05",
+    "sizeHuman": "5.54 GB",
+    "filename": "linxira-2026.12.05-x86_64.iso"
+  },
+  "bio": {
+    "version": "1.1.5"
+  },
+  "zeta": {
+    "tag": "v1.5.27"
+  },
+  "flygo": {
+    "neurons": 166700,
+    "edges": 25582938,
+    "commit": "530861a"
+  }
+}
