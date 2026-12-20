@@ -1,0 +1,122 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/cases.css'
+import { caseIndex } from '../../data/cases'
+
+const proof = [
+  { value: '2026.12.05', label: 'OS release', note: 'ISO 5.54 GB' },
+  { value: 'v1.1.5', label: 'Bio SDK', note: 'Bioconda' },
+  { value: '0.1.0', label: 'Python SDK', note: 'PyPI' },
+  { value: '166,700', label: 'flygo', note: 'neurons · 25.58M synapses' }
+]
+
+const experiments = [
+  {
+    label: 'linxira-knowledge-base',
+    href: 'https://github.com/Linxira-OS/linxira-knowledge-base',
+    note: '本地/团队知识库'
+  },
+  {
+    label: 'openagent-labforge-bio',
+    href: 'https://github.com/BOHUYESHAN-APB/openagent-labforge-bio',
+    note: '生信 Agent harness'
+  }
+]
+
+const meta = {
+  title: '项目案例',
+  description:
+    'Linxira OS、Linxira Bio SDK、Zeta、flygo 与生信视觉项目的案例档案：问题、约束、系统、交付与可核验证据。'
+}
+---
+
+<BaseLayout {meta} bodyClass='case-page'>
+  <main class='case-shell'>
+    <header>
+      <p class='case-eyebrow'>Selected work / 项目案例</p>
+      <h1 class='case-display'>把生物学问题做成能跑的系统</h1>
+      <p class='case-lede'>
+        从数据管线、模型到工作站和 Agent 工具链。每个案例都留下问题、约束、交付物和可核验的链接；不写形容词，写它是怎么跑起来的。
+      </p>
+
+      <dl class='case-proof' aria-label='当前项目快照'>
+        {
+          proof.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>
+                {item.value}
+                <small>{item.note}</small>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <section class='case-section' aria-labelledby='case-index-title'>
+      <div class='case-section-head'>
+        <h2 id='case-index-title'>索引</h2>
+        <span>01—06 / selected cases</span>
+      </div>
+
+      <ol class='case-list'>
+        {
+          caseIndex.map((item) => {
+            const linkProps = item.external
+              ? { target: '_blank', rel: 'noopener noreferrer' }
+              : { 'data-astro-prefetch': true }
+            return (
+              <li>
+                <a class='case-row' href={item.href} {...linkProps}>
+                  <span class='case-row-number'>{item.number}</span>
+                  <span>
+                    <p class='case-row-kicker'>{item.kicker}</p>
+                    <h2 class='case-row-title'>{item.title}</h2>
+                    <p class='case-row-summary'>{item.summary}</p>
+                  </span>
+                  <span class='case-row-meta'>
+                    <span>{item.domain}</span>
+                    <span>{item.status}</span>
+                  </span>
+                  <span class='case-row-arrow' aria-hidden='true'>
+                    {item.external ? '↗' : '→'}
+                  </span>
+                </a>
+              </li>
+            )
+          })
+        }
+      </ol>
+
+      <p class='case-note'>
+        索引里的外部链接直接去 GitHub 或项目官网；前两项有完整的案例详情页。案例页不是产品文档的镜像，产品细节和下载以各项目官网为准。
+      </p>
+    </section>
+
+    <section class='case-section' aria-labelledby='case-more-title'>
+      <div class='case-section-head'>
+        <h2 id='case-more-title'>更多实验</h2>
+        <span>More experiments</span>
+      </div>
+      <p class='case-note'>没有进入案例正文的仓库和实验，放在这里作为可追溯的补充。</p>
+      <ul class='case-inline-list'>
+        {
+          experiments.map((item) => (
+            <li>
+              <a href={item.href} target='_blank' rel='noopener noreferrer'>
+                {item.label}
+              </a>
+              <span class='text-muted-foreground'> · {item.note}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class='case-cta' aria-label='联系'>
+      <p>有一个具体问题，或者想讨论某个系统怎么落地？先把问题和约束写清楚。</p>
+      <a href='/contact/' data-astro-prefetch>讨论一个具体问题 →</a>
+    </section>
+  </main>
+</BaseLayout>

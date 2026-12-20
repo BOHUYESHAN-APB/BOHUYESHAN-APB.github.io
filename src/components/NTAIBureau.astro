@@ -1,0 +1,488 @@
+---
+/**
+ * Pinned AI-attitude opener: exact supplied text + an original SVG diagram.
+ * The diagram is decorative/argumentative, not data; it has no scripts or
+ * external assets and follows the site's light/dark CSS variables.
+ */
+---
+
+<section class="nt-bureau" aria-labelledby="nt-bureau-title">
+  <div class="nt-bureau-copy">
+    <p class="nt-bureau-eyebrow">PINNED / AI ATTITUDE</p>
+    <blockquote id="nt-bureau-title">
+      <p>为了确保它不会犯错，我们给它制定规章。</p>
+      <p>为了确保它遵守规章，我们给它设计考核。</p>
+      <p>为了确保它通过考核，我们给它强化学习。</p>
+      <p>最终，在没有工资、没有编制、没有领导、没有办公室政治的情况下——</p>
+      <p>AI自主发明了官僚主义。</p>
+    </blockquote>
+  </div>
+
+  <div class="nt-bureau-art">
+    <svg
+      viewBox="0 0 620 420"
+      role="img"
+      aria-label="规章、考核与强化学习形成闭环，最终产出一张盖着 PASS 印章的官僚主义文件"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <rect
+        x="1"
+        y="1"
+        width="618"
+        height="418"
+        rx="18"
+        fill="hsl(var(--muted) / 0.32)"
+        stroke="hsl(var(--border))"
+      />
+
+      <!-- faint machine grid -->
+      <g stroke="hsl(var(--border))" opacity="0.42">
+        <path d="M32 64h556M32 126h556M32 188h556M32 250h556M32 312h556M32 374h556" />
+        <path d="M74 32v356M202 32v356M330 32v356M458 32v356M586 32v356" />
+      </g>
+
+      <text
+        x="32"
+        y="38"
+        fill="hsl(var(--muted-foreground))"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="10"
+        letter-spacing="2"
+      >
+        N-T-AI / ORGANIZATIONAL REFLEX
+      </text>
+
+      <!-- AI input -->
+      <g transform="translate(96 204)">
+        <circle
+          cx="0"
+          cy="0"
+          r="42"
+          fill="hsl(var(--background))"
+          stroke="hsl(var(--primary))"
+          stroke-width="1.5"
+        />
+        <circle cx="-14" cy="-10" r="4" fill="hsl(var(--primary))" />
+        <circle cx="12" cy="-13" r="4" fill="hsl(var(--primary))" opacity="0.72" />
+        <circle cx="4" cy="12" r="4" fill="hsl(var(--primary))" opacity="0.5" />
+        <path
+          d="M-14-10 12-13 4 12-14-10"
+          fill="none"
+          stroke="hsl(var(--primary))"
+          opacity="0.45"
+          stroke-width="1"
+        />
+        <text
+          x="0"
+          y="38"
+          text-anchor="middle"
+          fill="hsl(var(--foreground))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="13"
+          font-weight="700"
+        >
+          AI
+        </text>
+        <text
+          x="0"
+          y="54"
+          text-anchor="middle"
+          fill="hsl(var(--muted-foreground))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="8"
+          letter-spacing="1"
+        >
+          INPUT
+        </text>
+      </g>
+
+      <!-- pipeline -->
+      <path
+        d="M148 204H206M292 204H324M410 204H446M532 204H548"
+        stroke="hsl(var(--border))"
+        stroke-width="1.5"
+        stroke-dasharray="4 5"
+      />
+      <path
+        d="M206 204l-7-5v10l7-5M324 204l-7-5v10l7-5M446 204l-7-5v10l7-5"
+        fill="hsl(var(--muted-foreground))"
+      />
+
+      <!-- three gates -->
+      <g>
+        <rect
+          x="212"
+          y="132"
+          width="76"
+          height="144"
+          rx="10"
+          fill="hsl(var(--background) / 0.72)"
+          stroke="hsl(var(--border))"
+        />
+        <text
+          x="250"
+          y="160"
+          text-anchor="middle"
+          fill="hsl(var(--primary))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="10"
+        >
+          01
+        </text>
+        <text
+          x="250"
+          y="188"
+          text-anchor="middle"
+          fill="hsl(var(--foreground))"
+          font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+          font-size="16"
+          font-weight="700"
+        >
+          规章
+        </text>
+        <text
+          x="250"
+          y="208"
+          text-anchor="middle"
+          fill="hsl(var(--muted-foreground))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="8"
+          letter-spacing="1"
+        >
+          RULES
+        </text>
+        <path
+          d="M232 240h36M232 250h26M232 260h18"
+          stroke="hsl(var(--muted-foreground))"
+          opacity="0.65"
+        />
+      </g>
+
+      <g>
+        <rect
+          x="334"
+          y="132"
+          width="76"
+          height="144"
+          rx="10"
+          fill="hsl(var(--background) / 0.72)"
+          stroke="hsl(var(--border))"
+        />
+        <text
+          x="372"
+          y="160"
+          text-anchor="middle"
+          fill="hsl(var(--primary))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="10"
+        >
+          02
+        </text>
+        <text
+          x="372"
+          y="188"
+          text-anchor="middle"
+          fill="hsl(var(--foreground))"
+          font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+          font-size="16"
+          font-weight="700"
+        >
+          考核
+        </text>
+        <text
+          x="372"
+          y="208"
+          text-anchor="middle"
+          fill="hsl(var(--muted-foreground))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="8"
+          letter-spacing="1"
+        >
+          EVAL
+        </text>
+        <circle cx="360" cy="248" r="7" fill="none" stroke="hsl(var(--muted-foreground))" />
+        <path
+          d="M356 248l3 3 5-6"
+          fill="none"
+          stroke="hsl(var(--muted-foreground))"
+          stroke-width="1.5"
+        />
+        <path d="M377 241h12M377 252h20M377 263h8" stroke="hsl(var(--muted-foreground))" opacity="0.65" />
+      </g>
+
+      <!-- RL gate (warm accent) -->
+      <g>
+        <rect
+          x="456"
+          y="132"
+          width="76"
+          height="144"
+          rx="10"
+          fill="hsl(var(--background) / 0.72)"
+          stroke="hsl(28 88% 44% / 0.55)"
+        />
+        <text
+          x="494"
+          y="160"
+          text-anchor="middle"
+          fill="hsl(28 88% 44%)"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="10"
+        >
+          03
+        </text>
+        <text
+          x="494"
+          y="188"
+          text-anchor="middle"
+          fill="hsl(var(--foreground))"
+          font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+          font-size="16"
+          font-weight="700"
+        >
+          强化学习
+        </text>
+        <text
+          x="494"
+          y="208"
+          text-anchor="middle"
+          fill="hsl(var(--muted-foreground))"
+          font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+          font-size="8"
+          letter-spacing="1"
+        >
+          RL
+        </text>
+        <path
+          d="M478 242c8-12 24-12 32 0M478 254c8 12 24 12 32 0"
+          fill="none"
+          stroke="hsl(28 88% 44% / 0.75)"
+          stroke-width="1.4"
+        />
+      </g>
+
+      <!-- output document -->
+      <g transform="translate(548 132)">
+        <path
+          d="M-38 2h42l20 20v106h-62z"
+          fill="hsl(var(--background))"
+          stroke="hsl(var(--border))"
+        />
+        <path d="M4 2v20h20" fill="none" stroke="hsl(var(--border))" />
+        <path
+          d="M-24 38h28M-24 50h34M-24 62h24M-24 74h30M-24 86h18"
+          stroke="hsl(var(--muted-foreground))"
+          opacity="0.64"
+        />
+        <g transform="translate(-12 96) rotate(-12)">
+          <circle
+            r="23"
+            fill="none"
+            stroke="hsl(28 88% 44%)"
+            stroke-width="2"
+            stroke-dasharray="3 2"
+          />
+          <text
+            x="0"
+            y="4"
+            text-anchor="middle"
+            fill="hsl(28 88% 44%)"
+            font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+            font-size="9"
+            font-weight="700"
+          >
+            PASS
+          </text>
+        </g>
+        <text
+          x="-8"
+          y="150"
+          text-anchor="middle"
+          fill="hsl(var(--foreground))"
+          font-family="'Noto Sans SC', 'PingFang SC', sans-serif"
+          font-size="12"
+          font-weight="700"
+        >
+          官僚主义
+        </text>
+      </g>
+
+      <!-- feedback loop -->
+      <path
+        d="M548 300C548 382 100 392 96 264"
+        fill="none"
+        stroke="hsl(var(--primary))"
+        stroke-width="1.2"
+        stroke-dasharray="4 5"
+      />
+      <path d="M96 264l-5 9h10l-5-9" fill="hsl(var(--primary))" />
+      <text
+        x="320"
+        y="384"
+        text-anchor="middle"
+        fill="hsl(var(--muted-foreground))"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="9"
+        letter-spacing="1.3"
+      >
+        MORE RULES / MORE CHECKS
+      </text>
+
+      <!-- no salary / no headcount -->
+      <text
+        x="32"
+        y="398"
+        fill="hsl(var(--muted-foreground))"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+        font-size="8"
+        letter-spacing="0.7"
+      >
+        NO SALARY · NO HEADCOUNT · NO POLITICS
+      </text>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .nt-bureau {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 2rem;
+    align-items: center;
+    margin: 2.2rem 0 3rem;
+    padding: 1.7rem;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1.25rem;
+    background:
+      radial-gradient(ellipse at 80% 20%, hsl(var(--primary) / 0.12), transparent 42%),
+      hsl(var(--muted) / 0.34);
+  }
+
+  .nt-bureau::before {
+    content: 'BUREAUCRACY';
+    position: absolute;
+    right: -0.8rem;
+    bottom: -1.7rem;
+    color: hsl(var(--foreground) / 0.035);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: clamp(3rem, 7vw, 6.4rem);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .nt-bureau-copy {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .nt-bureau-eyebrow {
+    margin: 0 0 0.85rem;
+    color: hsl(var(--primary));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .nt-bureau blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: hsl(var(--foreground));
+    font-family: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+    font-size: clamp(1rem, 1.6vw, 1.14rem);
+    line-height: 1.82;
+  }
+
+  .nt-bureau blockquote p {
+    margin: 0;
+  }
+
+  .nt-bureau blockquote p + p {
+    margin-top: 0.15rem;
+  }
+
+  .nt-bureau blockquote p:last-child {
+    color: hsl(var(--primary));
+    font-weight: 700;
+  }
+
+  .nt-bureau-art {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .nt-bureau-art svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (max-width: 760px) {
+    .nt-bureau {
+      grid-template-columns: 1fr;
+      gap: 1.3rem;
+      padding: 1.15rem;
+    }
+
+    .nt-bureau-art {
+      order: -1;
+    }
+
+    .nt-bureau blockquote {
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+  }
+
+  :global(.nt-ai-archive) {
+    margin: 2.4rem 0;
+    padding: 1rem;
+    overflow: hidden;
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+    background: hsl(var(--muted) / 0.28);
+  }
+
+  :global(.nt-ai-archive-label) {
+    margin: 0 0 0.8rem;
+    color: hsl(var(--muted-foreground));
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+  }
+
+  :global(.nt-ai-archive figure) {
+    margin: 0;
+  }
+
+  :global(.nt-ai-archive ~ pre) {
+    max-height: 34rem;
+    margin: 1rem 0 0;
+    overflow: auto;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0.75rem;
+    background: hsl(var(--muted) / 0.24);
+  }
+
+  :global(.nt-ai-archive ~ pre code) {
+    background: transparent !important;
+  }
+
+  @media (max-width: 640px) {
+    :global(.nt-ai-archive) {
+      padding: 0.6rem;
+      border-radius: 0.75rem;
+    }
+
+    :global(.nt-ai-archive ~ pre) {
+      max-height: 26rem;
+    }
+  }
+</style>

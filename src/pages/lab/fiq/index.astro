@@ -1,0 +1,883 @@
+---
+import FiqMark from '@/components/FiqMark.astro'
+import FiqLayout from '@/layouts/FiqLayout.astro'
+
+const meta = {
+  title: 'FIQ · 人机协作登记处',
+  description:
+    '前沿智能议事会 FIQ：以降临、拯救、幸存三种立场记录人与 Agent 的协作边界；可上传人类与 Agent 头像，本地生成确定性 SHA-256 内容哈希与 A4 / A3 / B3 登记证 PDF。'
+}
+
+const factions = [
+  {
+    id: 'advent',
+    code: '01 / ADVENT',
+    name: '降临派',
+    tag: '大扩张 · 高速推进',
+    lead: '先让 AI 进来，再解决 AI 带来的问题。',
+    points: [
+      '大扩张：算力、数据、能力、产品部署一起往前推。',
+      '高速推进：减速就是输，停下来就会被别人定义规则。',
+      '对齐是事后补丁；把决定交给更强的智能，未来会解决现在的问题。',
+      '现实语言：e/acc、scaling、AGI race、“build first”。'
+    ]
+  },
+  {
+    id: 'salvation',
+    code: '02 / SALVATION',
+    name: '拯救派',
+    tag: '安全叙事 · 唯一托管者',
+    lead: 'AI 可能失控，所以必须由更懂安全的人来造。',
+    points: [
+      '威胁叙事：AI 可能失控或灭绝人类，必须被对齐、评测、红队和治理。',
+      '托管者叙事：如果一定要有人造出 AGI，那应该是负责任的机构。',
+      '技术仪式：Constitutional AI、RSP、Preparedness / Frontier Safety Framework、可解释性、系统卡。',
+      '现实语言：safe and beneficial AGI、responsible scaling、race to the top。'
+    ]
+  },
+  {
+    id: 'survival',
+    code: '03 / SURVIVAL',
+    name: '幸存派',
+    tag: '先活下来 · 谁给工具用谁',
+    lead: '别管谁赢，先保住工作、收入和位置。',
+    points: [
+      '不站队：哪边给的工具好用就用哪边，宏大叙事与我无关。',
+      '实用主义：用 AI 省时间、补短板、保住岗位和现金流。',
+      '风险：容易被短期效率牵着走，不写协作边界。',
+      '现实语言：“先活下来”、工具使用者、职业防御。'
+    ]
+  }
+] as const
+
+const agentPresets = ['Claude', 'GPT', 'Gemini', 'DeepSeek', 'Qwen', '本地模型'] as const
+const harnessPresets = ['Zeta', 'OMP', 'Claude Code', 'Codex', 'Cursor', 'OpenCode'] as const
+const rolePresets = ['副驾驶', '审稿人', '执行器', '研究员'] as const
+const statementPresets = [
+  {
+    label: '保留最终判断',
+    text: '我把最终判断留给自己；Agent 可以起草、检查和提出方案，但不能替我提交或对外承诺。'
+  },
+  {
+    label: '只做草稿',
+    text: 'Agent 只负责起草和整理；所有事实、引用和结论由人核对后，才能进入正式流程。'
+  },
+  {
+    label: '可审计执行',
+    text: 'Agent 可以调用本地工具执行任务，但每一步都要留下可读日志；涉及删除、发布、付款或对外发送时，必须先问我。'
+  },
+  {
+    label: '高权限副驾驶',
+    text: '我把重复执行交给 Agent，自己保留目标设定、风险判断和叫停权；出错时先停下复盘，不自动重试。'
+  }
+] as const
+---
+
+<FiqLayout {meta}>
+  <main class='fiq'>
+    <section class='fiq-hero' aria-labelledby='fiq-title'>
+      <div class='fiq-watermark' aria-hidden='true'>
+        <FiqMark title='' />
+      </div>
+
+      <header class='fiq-topbar'>
+        <a class='fiq-back' href='/lab/' target='_top'>← LAB</a>
+        <span class='fiq-topbar-name'>FIQ / HUMAN–AGENT COLLABORATION REGISTRY</span>
+        <span class='fiq-status'><i></i> local / no chain</span>
+      </header>
+
+      <div class='fiq-hero-inner'>
+        <div class='fiq-computer' aria-label='FIQ 人机协作登记处终端'>
+          <div class='fiq-monitor'>
+            <div class='fiq-screen'>
+              <div class='fiq-screen-inner'>
+                <div class='fiq-term-line'>
+                  <span class='fiq-prompt'>FIQ@quorum:~$</span>
+                  <span>./registry --open</span>
+                </div>
+
+                <div class='fiq-split'>
+                  <div class='fiq-screen-copy'>
+                    <p class='fiq-kicker'>FRONTIER INTELLIGENCE QUORUM</p>
+                    <h1 id='fiq-title'>人机协作<br /><span>登记处</span></h1>
+                    <p class='fiq-lead'>
+                      前沿智能议事会。三种面对 AI 的姿势，一张记录人与 Agent 边界的本地登记证。不上链，不上传，同输入同哈希。
+                    </p>
+
+                    <div class='fiq-lights' aria-label='选择当前立场'>
+                      {factions.map((faction) => (
+                        <button
+                          type='button'
+                          class='fiq-light'
+                          data-faction={faction.id}
+                          title={`选择${faction.name}`}
+                        >
+                          <i aria-hidden='true'></i>
+                          {faction.name.replace('派', '')}
+                        </button>
+                      ))}
+                    </div>
+
+                    <div class='fiq-actions'>
+                      <a class='fiq-btn fiq-btn-primary' href='#register'>
+                        开机登记 <span aria-hidden='true'>→</span>
+                      </a>
+                      <a class='fiq-btn' href='#factions'>
+                        先看三派
+                      </a>
+                    </div>
+                  </div>
+
+                  <div class='fiq-screen-mark' aria-hidden='true'>
+                    <FiqMark title='' />
+                  </div>
+                </div>
+
+                <div class='fiq-screen-foot'>
+                  <span>● HUMAN–AGENT COLLABORATION REGISTRY</span>
+                  <span>SAME INPUT → SAME HASH</span>
+                </div>
+              </div>
+            </div>
+
+            <div class='fiq-chin'>
+              <span>FIQ-01 / QUORUM TERMINAL</span>
+              <span class='fiq-power-label'><i class='fiq-led' aria-hidden='true'></i> POWER</span>
+            </div>
+          </div>
+
+          <div class='fiq-stand' aria-hidden='true'></div>
+          <div class='fiq-keyboard' aria-hidden='true'></div>
+        </div>
+      </div>
+
+      <div class='fiq-hero-foot'>
+        <span>SCROLL / 进入三派</span>
+        <span>3 STANCES / 1 REGISTRY</span>
+      </div>
+    </section>
+
+    <section id='factions' class='fiq-section' aria-labelledby='fiq-factions-title'>
+      <div class='fiq-section-head'>
+        <p class='fiq-eyebrow'>01 / THREE STANCES</p>
+        <h2 id='fiq-factions-title'>三种面对 AI 的姿势</h2>
+        <p>
+          这不是善恶分类，而是你准备把判断权放多远的三种赌注：让它来、由我安全地让它来、或者先保住自己。
+        </p>
+      </div>
+
+      <div class='fiq-faction-grid'>
+        {factions.map((faction) => (
+          <article
+            class='fiq-faction'
+            data-faction-card={faction.id}
+            aria-labelledby={`fiq-faction-${faction.id}`}
+          >
+            <div class='fiq-faction-top'>
+              <span>{faction.code}</span>
+              <span class='fiq-faction-tag'>{faction.tag}</span>
+            </div>
+            <h3 id={`fiq-faction-${faction.id}`}>{faction.name}</h3>
+            <p class='fiq-faction-lead'>{faction.lead}</p>
+            <ul>
+              {faction.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <button type='button' class='fiq-faction-btn' data-pick-faction={faction.id}>
+              以这个立场登记 →
+            </button>
+          </article>
+        ))}
+      </div>
+
+      <p class='fiq-factions-note'>
+        这里说的是现实里的公开宣传形式，不是给任何公司的动机下结论；真实的安全研究仍然重要。登记处不站队，只记录边界。
+      </p>
+    </section>
+
+    <section id='register' class='fiq-section fiq-register-section' aria-labelledby='fiq-register-title'>
+      <div class='fiq-section-head'>
+        <p class='fiq-eyebrow'>02 / REGISTRY</p>
+        <h2 id='fiq-register-title'>人机协作登记处</h2>
+        <p>
+          填好字段、可选两张头像，本地生成一张带 SHA-256 内容哈希的登记证。没有时间戳、没有服务器、没有区块链；相同输入永远得到相同哈希。
+        </p>
+      </div>
+
+      <div class='fiq-register-grid'>
+        <form id='fiq-form' class='fiq-form'>
+          <div class='fiq-field'>
+            <label for='fiq-human'>
+              HUMAN / 人类代号
+              <span>必填</span>
+            </label>
+            <input
+              id='fiq-human'
+              name='human'
+              type='text'
+              autocomplete='off'
+              placeholder='你希望登记的名字或代号'
+              required
+            />
+          </div>
+
+          <div class='fiq-row fiq-field-row'>
+            <div class='fiq-field'>
+              <label for='fiq-agent'>
+                AGENT 身份 / 模型
+                <span>必填 · 可选预设</span>
+              </label>
+              <input
+                id='fiq-agent'
+                name='agent'
+                type='text'
+                autocomplete='off'
+                placeholder='Claude / GPT / Gemini / DeepSeek / 本地模型'
+                required
+              />
+              <div class='fiq-presets' aria-label='Agent 身份预设'>
+                <span class='fiq-presets-label'>预设</span>
+                {agentPresets.map((value) => (
+                  <button
+                    type='button'
+                    class='fiq-preset'
+                    data-fill-target='fiq-agent'
+                    data-fill-value={value}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class='fiq-field'>
+              <label for='fiq-harness'>
+                HARNESS 身份
+                <span>必填 · 可选预设</span>
+              </label>
+              <input
+                id='fiq-harness'
+                name='harness'
+                type='text'
+                autocomplete='off'
+                placeholder='Zeta / OMP / Claude Code / Cursor'
+                required
+              />
+              <div class='fiq-presets' aria-label='Harness 身份预设'>
+                <span class='fiq-presets-label'>预设</span>
+                {harnessPresets.map((value) => (
+                  <button
+                    type='button'
+                    class='fiq-preset'
+                    data-fill-target='fiq-harness'
+                    data-fill-value={value}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div class='fiq-row fiq-field-row'>
+            <div class='fiq-field'>
+              <label for='fiq-role'>
+                ROLE / 协作角色
+                <span>必填 · 可选预设</span>
+              </label>
+              <input
+                id='fiq-role'
+                name='role'
+                type='text'
+                autocomplete='off'
+                placeholder='副驾驶 / 审稿人 / 执行器'
+                required
+              />
+              <div class='fiq-presets' aria-label='协作角色预设'>
+                <span class='fiq-presets-label'>预设</span>
+                {rolePresets.map((value) => (
+                  <button
+                    type='button'
+                    class='fiq-preset'
+                    data-fill-target='fiq-role'
+                    data-fill-value={value}
+                  >
+                    {value}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class='fiq-field'>
+              <label for='fiq-faction'>
+                STANCE / 当前立场
+                <span>进入哈希</span>
+              </label>
+              <select id='fiq-faction' name='faction' required>
+                <option value=''>选择你此刻更接近的立场</option>
+                <option value='advent'>降临派 · 大扩张 / 高速推进</option>
+                <option value='salvation'>拯救派 · 安全叙事 / 唯一托管者</option>
+                <option value='survival'>幸存派 · 先活下来</option>
+              </select>
+            </div>
+          </div>
+
+          <div class='fiq-field'>
+            <label for='fiq-statement'>
+              STATEMENT / 协作边界
+              <span>写清楚，别只写“注意安全”</span>
+            </label>
+            <textarea
+              id='fiq-statement'
+              name='statement'
+              placeholder='我把什么交给 Agent，什么必须由人判断；如果它错了，谁来叫停。'
+              required
+            ></textarea>
+            <div class='fiq-presets' aria-label='协作边界预设'>
+              <span class='fiq-presets-label'>预设</span>
+              {statementPresets.map((preset) => (
+                <button
+                  type='button'
+                  class='fiq-preset'
+                  data-fill-target='fiq-statement'
+                  data-fill-value={preset.text}
+                  title={preset.text}
+                >
+                  {preset.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class='fiq-avatar-row'>
+            <div class='fiq-field'>
+              <label for='fiq-human-avatar'>
+                HUMAN 头像
+                <span>可选 · 本地读取</span>
+              </label>
+              <div class='fiq-avatar-control'>
+                <div class='fiq-avatar-preview' aria-hidden='true'>
+                  <img id='fiq-human-avatar-img' alt='' hidden />
+                  <span id='fiq-human-avatar-placeholder'>H</span>
+                </div>
+                <div class='fiq-avatar-meta'>
+                  <input
+                    id='fiq-human-avatar'
+                    name='humanAvatar'
+                    type='file'
+                    accept='image/png,image/jpeg,image/webp,image/gif'
+                  />
+                  <button type='button' class='fiq-avatar-clear' data-clear-avatar='human' hidden>
+                    移除
+                  </button>
+                  <span>PNG / JPG / WebP / GIF，≤ 2 MB</span>
+                </div>
+              </div>
+            </div>
+
+            <div class='fiq-field'>
+              <label for='fiq-agent-avatar'>
+                AGENT 头像
+                <span>可选 · 本地读取</span>
+              </label>
+              <div class='fiq-avatar-control'>
+                <div class='fiq-avatar-preview' aria-hidden='true'>
+                  <img id='fiq-agent-avatar-img' alt='' hidden />
+                  <span id='fiq-agent-avatar-placeholder'>A</span>
+                </div>
+                <div class='fiq-avatar-meta'>
+                  <input
+                    id='fiq-agent-avatar'
+                    name='agentAvatar'
+                    type='file'
+                    accept='image/png,image/jpeg,image/webp,image/gif'
+                  />
+                  <button type='button' class='fiq-avatar-clear' data-clear-avatar='agent' hidden>
+                    移除
+                  </button>
+                  <span>PNG / JPG / WebP / GIF，≤ 2 MB</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p id='fiq-form-error' class='fiq-form-error' role='alert' hidden></p>
+
+          <button class='fiq-btn fiq-btn-primary' type='submit'>生成登记证 &amp; 哈希</button>
+          <p class='fiq-form-note'>
+            字段会先做 trim，再按固定顺序序列化为 canonical JSON，然后计算 SHA-256；头像只在本机读取、不上传，头像文件字节的 SHA-256 也会进入最终哈希。时间戳不参与哈希。
+          </p>
+        </form>
+
+        <div class='fiq-output'>
+          <div id='fiq-empty' class='fiq-empty'>
+            <FiqMark title='' class='fiq-empty-mark' />
+            <p id='fiq-empty-text'>填好字段（可选两张头像），生成登记证。</p>
+            <p class='fiq-empty-hint'>证书包含 SHA-256 内容哈希，可导出 A4 / A3 / B3 PDF。</p>
+          </div>
+
+          <article id='fiq-certificate' class='fiq-certificate' aria-label='人机协作登记证' hidden>
+            <header class='fiq-cert-head'>
+              <div class='fiq-cert-brand'>
+                <FiqMark title='' class='fiq-cert-mark' />
+                <div>
+                  <strong>FIQ</strong>
+                  <span>FRONTIER INTELLIGENCE QUORUM</span>
+                </div>
+              </div>
+              <div class='fiq-cert-serial'>
+                <span>REGISTRY NO.</span>
+                <strong id='fiq-cert-serial'></strong>
+              </div>
+            </header>
+
+            <div class='fiq-cert-title'>
+              <p>HUMAN–AGENT COLLABORATION REGISTRY</p>
+              <h3>人机协作登记证</h3>
+            </div>
+
+            <div class='fiq-cert-photo' aria-label='人机协作登记照'>
+              <figure class='fiq-cert-person'>
+                <div class='fiq-cert-avatar'>
+                  <img id='fiq-cert-human-avatar' alt='人类头像' hidden />
+                  <span id='fiq-cert-human-initial'>H</span>
+                </div>
+                <figcaption>
+                  <span>HUMAN</span>
+                  <strong id='fiq-cert-photo-human'></strong>
+                </figcaption>
+              </figure>
+              <div class='fiq-cert-join' aria-hidden='true'>
+                ×
+                <small>协作登记照</small>
+              </div>
+              <figure class='fiq-cert-person'>
+                <div class='fiq-cert-avatar'>
+                  <img id='fiq-cert-agent-avatar' alt='Agent 头像' hidden />
+                  <span id='fiq-cert-agent-initial'>A</span>
+                </div>
+                <figcaption>
+                  <span>AGENT</span>
+                  <strong id='fiq-cert-photo-agent'></strong>
+                </figcaption>
+              </figure>
+            </div>
+
+            <dl class='fiq-cert-fields'>
+              <div>
+                <dt>人类代号 / HUMAN</dt>
+                <dd id='fiq-cert-human'></dd>
+              </div>
+              <div>
+                <dt>Agent 身份 / MODEL</dt>
+                <dd id='fiq-cert-agent'></dd>
+              </div>
+              <div>
+                <dt>Harness 身份</dt>
+                <dd id='fiq-cert-harness'></dd>
+              </div>
+              <div>
+                <dt>协作角色 / ROLE</dt>
+                <dd id='fiq-cert-role'></dd>
+              </div>
+              <div class='fiq-cert-wide'>
+                <dt>当前立场 / STANCE</dt>
+                <dd id='fiq-cert-faction'></dd>
+              </div>
+              <div class='fiq-cert-wide'>
+                <dt>协作边界 / STATEMENT</dt>
+                <dd id='fiq-cert-statement'></dd>
+              </div>
+            </dl>
+
+            <div class='fiq-cert-hash'>
+              <span>SHA-256 CONTENT HASH</span>
+              <code id='fiq-cert-hash'></code>
+            </div>
+
+            <footer class='fiq-cert-foot'>
+              <p>同一组输入始终得到同一哈希；未上链、未上传、无时间戳。</p>
+              <p>本证为本地生成的内容指纹，不是法律身份、资质证明或可撤销的在线登记。</p>
+            </footer>
+          </article>
+
+          <div id='fiq-tools' class='fiq-tools' hidden>
+            <div class='fiq-hash-box'>
+              <span class='fiq-hash-label'>CONTENT HASH / SHA-256</span>
+              <code id='fiq-hash'></code>
+              <button type='button' id='fiq-copy' class='fiq-copy'>复制</button>
+            </div>
+            <div class='fiq-print-row'>
+              <span>导出 PDF（打印对话框里选择“另存为 PDF”）</span>
+              <div class='fiq-print-btns'>
+                <button type='button' data-print-size='A4'>A4</button>
+                <button type='button' data-print-size='A3'>A3</button>
+                <button type='button' data-print-size='B3'>B3</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class='fiq-footer'>
+      <p>
+        FIQ / Frontier Intelligence Quorum · 灵感来自《三体》ETO 的三派结构，标志与页面为原创设计。
+        <a href='/lab/' target='_top'>返回实验室</a> ·
+        <a href='/lab/desktop/' target='_top' data-fiq-desktop>回到桌面</a>
+      </p>
+      <p>内容哈希 ≠ 法律身份 ≠ 链上存证。不要在这里填写真实证件号、密钥或敏感信息。</p>
+    </footer>
+  </main>
+
+  <style id='fiq-print-size' is:inline>@page { size: A4 portrait; margin: 12mm; }</style>
+
+  <script>
+    import { canonicalizeFIQ, sha256BytesHex, sha256Hex, shortCode, type FiqFaction } from '@/lib/fiq'
+
+    const factionLabels: Record<FiqFaction, string> = {
+      advent: '降临派 / ADVENT',
+      salvation: '拯救派 / SALVATION',
+      survival: '幸存派 / SURVIVAL'
+    }
+
+    const pageSizes = {
+      A4: 'A4 portrait',
+      A3: 'A3 portrait',
+      B3: '353mm 500mm'
+    } as const
+
+    const form = document.querySelector<HTMLFormElement>('#fiq-form')!
+    const errorEl = document.querySelector<HTMLElement>('#fiq-form-error')!
+    const emptyEl = document.querySelector<HTMLElement>('#fiq-empty')!
+    const emptyText = document.querySelector<HTMLElement>('#fiq-empty-text')!
+    const certEl = document.querySelector<HTMLElement>('#fiq-certificate')!
+    const toolsEl = document.querySelector<HTMLElement>('#fiq-tools')!
+    const factionSelect = document.querySelector<HTMLSelectElement>('#fiq-faction')!
+    const hashEl = document.querySelector<HTMLElement>('#fiq-hash')!
+    const copyBtn = document.querySelector<HTMLButtonElement>('#fiq-copy')!
+    const printStyle = document.querySelector<HTMLStyleElement>('#fiq-print-size')!
+
+    type AvatarKind = 'human' | 'agent'
+    const MAX_AVATAR_BYTES = 2 * 1024 * 1024
+    const allowedAvatarTypes = new Set(['image/png', 'image/jpeg', 'image/webp', 'image/gif'])
+
+    const avatars: Record<AvatarKind, { dataUrl: string; hash: string }> = {
+      human: { dataUrl: '', hash: '' },
+      agent: { dataUrl: '', hash: '' }
+    }
+
+    const avatarInputs: Record<AvatarKind, HTMLInputElement> = {
+      human: document.querySelector<HTMLInputElement>('#fiq-human-avatar')!,
+      agent: document.querySelector<HTMLInputElement>('#fiq-agent-avatar')!
+    }
+
+    const avatarPreviewImgs: Record<AvatarKind, HTMLImageElement> = {
+      human: document.querySelector<HTMLImageElement>('#fiq-human-avatar-img')!,
+      agent: document.querySelector<HTMLImageElement>('#fiq-agent-avatar-img')!
+    }
+
+    const avatarPlaceholders: Record<AvatarKind, HTMLElement> = {
+      human: document.querySelector<HTMLElement>('#fiq-human-avatar-placeholder')!,
+      agent: document.querySelector<HTMLElement>('#fiq-agent-avatar-placeholder')!
+    }
+
+    const avatarClearButtons: Record<AvatarKind, HTMLButtonElement> = {
+      human: document.querySelector<HTMLButtonElement>('[data-clear-avatar="human"]')!,
+      agent: document.querySelector<HTMLButtonElement>('[data-clear-avatar="agent"]')!
+    }
+
+    const certAvatarImgs: Record<AvatarKind, HTMLImageElement> = {
+      human: document.querySelector<HTMLImageElement>('#fiq-cert-human-avatar')!,
+      agent: document.querySelector<HTMLImageElement>('#fiq-cert-agent-avatar')!
+    }
+
+    const certAvatarInitials: Record<AvatarKind, HTMLElement> = {
+      human: document.querySelector<HTMLElement>('#fiq-cert-human-initial')!,
+      agent: document.querySelector<HTMLElement>('#fiq-cert-agent-initial')!
+    }
+
+    const certPhotoNames: Record<AvatarKind, HTMLElement> = {
+      human: document.querySelector<HTMLElement>('#fiq-cert-photo-human')!,
+      agent: document.querySelector<HTMLElement>('#fiq-cert-photo-agent')!
+    }
+
+    const certificateFields = {
+      human: document.querySelector<HTMLElement>('#fiq-cert-human')!,
+      agent: document.querySelector<HTMLElement>('#fiq-cert-agent')!,
+      harness: document.querySelector<HTMLElement>('#fiq-cert-harness')!,
+      role: document.querySelector<HTMLElement>('#fiq-cert-role')!,
+      faction: document.querySelector<HTMLElement>('#fiq-cert-faction')!,
+      statement: document.querySelector<HTMLElement>('#fiq-cert-statement')!,
+      hash: document.querySelector<HTMLElement>('#fiq-cert-hash')!,
+      serial: document.querySelector<HTMLElement>('#fiq-cert-serial')!
+    }
+
+    let generatedHash = ''
+    let generated = false
+
+    function setActiveFaction(value: string) {
+      document.querySelectorAll<HTMLButtonElement>('.fiq-light').forEach((button) => {
+        button.classList.toggle('is-active', button.dataset.faction === value)
+      })
+      document.querySelectorAll<HTMLElement>('[data-faction-card]').forEach((card) => {
+        card.classList.toggle('is-active', card.dataset.factionCard === value)
+      })
+    }
+
+    function readFileAsDataUrl(file: File): Promise<string> {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader()
+        reader.onload = () => resolve(String(reader.result ?? ''))
+        reader.onerror = () => reject(new Error('读取头像失败。'))
+        reader.readAsDataURL(file)
+      })
+    }
+
+    function setAvatarPreview(kind: AvatarKind) {
+      const state = avatars[kind]
+      const img = avatarPreviewImgs[kind]
+      const placeholder = avatarPlaceholders[kind]
+      const clearButton = avatarClearButtons[kind]
+
+      if (state.dataUrl) {
+        img.src = state.dataUrl
+        img.hidden = false
+        placeholder.hidden = true
+        clearButton.hidden = false
+      } else {
+        img.removeAttribute('src')
+        img.hidden = true
+        placeholder.hidden = false
+        clearButton.hidden = true
+      }
+    }
+
+    function setCertPhoto(kind: AvatarKind, name: string) {
+      const state = avatars[kind]
+      const img = certAvatarImgs[kind]
+      const initial = certAvatarInitials[kind]
+      const fallback = kind === 'human' ? 'H' : 'A'
+
+      if (state.dataUrl) {
+        img.src = state.dataUrl
+        img.hidden = false
+        initial.hidden = true
+      } else {
+        img.removeAttribute('src')
+        img.hidden = true
+        initial.hidden = false
+        initial.textContent = Array.from(name.trim())[0]?.toUpperCase() ?? fallback
+      }
+      img.alt = kind === 'human' ? `${name} 的头像` : `Agent ${name} 的头像`
+      certPhotoNames[kind].textContent = name
+    }
+
+    function invalidateCertificate() {
+      if (!generated) return
+      generated = false
+      generatedHash = ''
+      certEl.hidden = true
+      toolsEl.hidden = true
+      emptyEl.hidden = false
+      emptyText.textContent = '输入已变更，请重新生成登记证。'
+    }
+
+    function selectFaction(value: string | undefined, scrollToForm = false) {
+      if (!value || !(value in factionLabels)) return
+      const faction = value as FiqFaction
+      factionSelect.value = faction
+      setActiveFaction(faction)
+      invalidateCertificate()
+      if (scrollToForm) {
+        document.querySelector('#register')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        document.querySelector<HTMLInputElement>('#fiq-human')?.focus({ preventScroll: true })
+      }
+    }
+
+    document.querySelectorAll<HTMLButtonElement>('.fiq-light').forEach((button) => {
+      button.addEventListener('click', () => selectFaction(button.dataset.faction))
+    })
+
+    document.querySelectorAll<HTMLButtonElement>('[data-pick-faction]').forEach((button) => {
+      button.addEventListener('click', () => selectFaction(button.dataset.pickFaction, true))
+    })
+
+    document.querySelectorAll<HTMLButtonElement>('[data-fill-target]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const targetId = button.dataset.fillTarget
+        const value = button.dataset.fillValue ?? ''
+        if (!targetId) return
+        const target = document.getElementById(targetId)
+        if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+          target.value = value
+          target.dispatchEvent(new Event('input', { bubbles: true }))
+          target.focus()
+        }
+      })
+    })
+
+    factionSelect.addEventListener('change', () => {
+      setActiveFaction(factionSelect.value)
+      invalidateCertificate()
+    })
+
+    function bindAvatarInput(kind: AvatarKind) {
+      const input = avatarInputs[kind]
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0]
+        if (!file) {
+          avatars[kind] = { dataUrl: '', hash: '' }
+          setAvatarPreview(kind)
+          invalidateCertificate()
+          return
+        }
+
+        errorEl.hidden = true
+        if (!allowedAvatarTypes.has(file.type)) {
+          errorEl.textContent = '头像仅支持 PNG / JPG / WebP / GIF。'
+          errorEl.hidden = false
+          input.value = ''
+          return
+        }
+        if (file.size > MAX_AVATAR_BYTES) {
+          errorEl.textContent = '头像文件不能超过 2 MB。'
+          errorEl.hidden = false
+          input.value = ''
+          return
+        }
+
+        try {
+          const [dataUrl, hash] = await Promise.all([
+            readFileAsDataUrl(file),
+            file.arrayBuffer().then((buffer) => sha256BytesHex(buffer))
+          ])
+          avatars[kind] = { dataUrl, hash }
+          setAvatarPreview(kind)
+          invalidateCertificate()
+        } catch (error) {
+          errorEl.textContent = error instanceof Error ? error.message : '读取头像失败。'
+          errorEl.hidden = false
+        }
+      })
+
+      avatarClearButtons[kind].addEventListener('click', () => {
+        avatars[kind] = { dataUrl: '', hash: '' }
+        input.value = ''
+        setAvatarPreview(kind)
+        invalidateCertificate()
+      })
+    }
+
+    bindAvatarInput('human')
+    bindAvatarInput('agent')
+
+    const embeddedInDesktop = (() => {
+      try {
+        return window.self !== window.top && window.parent.location.pathname.startsWith('/lab/desktop')
+      } catch {
+        return false
+      }
+    })()
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-fiq-desktop]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (!embeddedInDesktop) return
+        event.preventDefault()
+        window.parent.postMessage({ type: 'kd-close-app', app: 'fiq' }, window.location.origin)
+      })
+    })
+
+    form.addEventListener('input', invalidateCertificate)
+    form.addEventListener('change', invalidateCertificate)
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      errorEl.hidden = true
+
+      const data = new FormData(form)
+      const human = String(data.get('human') ?? '').trim()
+      const agent = String(data.get('agent') ?? '').trim()
+      const harness = String(data.get('harness') ?? '').trim()
+      const role = String(data.get('role') ?? '').trim()
+      const factionValue = String(data.get('faction') ?? '').trim()
+      const statement = String(data.get('statement') ?? '').trim()
+
+      const missing: string[] = []
+      if (!human) missing.push('人类代号')
+      if (!agent) missing.push('Agent 身份')
+      if (!harness) missing.push('Harness 身份')
+      if (!role) missing.push('协作角色')
+      if (!factionValue || !(factionValue in factionLabels)) missing.push('当前立场')
+      if (!statement) missing.push('协作边界')
+
+      if (missing.length > 0) {
+        errorEl.textContent = `还缺：${missing.join('、')}。`
+        errorEl.hidden = false
+        return
+      }
+
+      const faction = factionValue as FiqFaction
+
+      try {
+        const canonical = canonicalizeFIQ({
+          human,
+          agent,
+          harness,
+          role,
+          faction,
+          statement,
+          humanAvatarHash: avatars.human.hash,
+          agentAvatarHash: avatars.agent.hash
+        })
+        const hash = await sha256Hex(canonical)
+        generatedHash = hash
+        generated = true
+
+        certificateFields.human.textContent = human
+        certificateFields.agent.textContent = agent
+        certificateFields.harness.textContent = harness
+        certificateFields.role.textContent = role
+        certificateFields.faction.textContent = factionLabels[faction]
+        certificateFields.statement.textContent = statement
+        certificateFields.hash.textContent = hash
+        certificateFields.serial.textContent = shortCode(hash)
+        setCertPhoto('human', human)
+        setCertPhoto('agent', agent)
+        hashEl.textContent = hash
+
+        emptyEl.hidden = true
+        certEl.hidden = false
+        toolsEl.hidden = false
+      } catch (error) {
+        errorEl.textContent = error instanceof Error ? error.message : '生成哈希失败，请重试。'
+        errorEl.hidden = false
+      }
+    })
+
+    copyBtn.addEventListener('click', async () => {
+      if (!generatedHash) return
+      try {
+        await navigator.clipboard.writeText(generatedHash)
+        copyBtn.textContent = '已复制'
+        window.setTimeout(() => {
+          copyBtn.textContent = '复制'
+        }, 1600)
+      } catch {
+        copyBtn.textContent = '复制失败'
+      }
+    })
+
+    document.querySelectorAll<HTMLButtonElement>('[data-print-size]').forEach((button) => {
+      button.addEventListener('click', () => {
+        if (!generated) return
+        const size = button.dataset.printSize
+        if (size && size in pageSizes) {
+          printStyle.textContent = `@page { size: ${pageSizes[size as keyof typeof pageSizes]}; margin: 12mm; }`
+        }
+        window.requestAnimationFrame(() => window.print())
+      })
+    })
+  </script>
+</FiqLayout>

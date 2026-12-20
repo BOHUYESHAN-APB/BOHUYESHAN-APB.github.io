@@ -1,0 +1,153 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/cases.css'
+import { caseStudies } from '../../data/cases'
+import type { CaseStudy } from '../../data/cases'
+
+export function getStaticPaths() {
+  return caseStudies.map((study) => ({
+    params: { slug: study.slug },
+    props: { study }
+  }))
+}
+
+interface Props {
+  study: CaseStudy
+}
+
+const { study } = Astro.props
+const meta = {
+  title: `${study.title} · 项目案例`,
+  description: study.summary
+}
+---
+
+<BaseLayout {meta} bodyClass='case-page'>
+  <main class='case-shell'>
+    <header class='case-detail-head'>
+      <div>
+        <p class='case-eyebrow'>Case {study.number} / {study.domain}</p>
+        <h1 class='case-detail-title'>{study.title}</h1>
+        <p class='case-detail-subtitle'>{study.subtitle}</p>
+        <div class='case-detail-links'>
+          {
+            study.links.map((link) => (
+              <a
+                href={link.href}
+                target={link.external ? '_blank' : undefined}
+                rel={link.external ? 'noopener noreferrer' : undefined}
+              >
+                {link.label} {link.external ? '↗' : '→'}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <dl class='case-meta'>
+        <div>
+          <dt>Scope</dt>
+          <dd>{study.scope}</dd>
+        </div>
+        <div>
+          <dt>Timeline</dt>
+          <dd>{study.timeline}</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>{study.stack.join(' · ')}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{study.status}</dd>
+        </div>
+      </dl>
+    </header>
+
+    <dl class='case-proof' aria-label='案例数据快照'>
+      {
+        study.metrics.map((metric) => (
+          <div>
+            <dt>{metric.label}</dt>
+            <dd>
+              {metric.value}
+              {metric.note && <small>{metric.note}</small>}
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+
+    <div class='case-detail-body'>
+      <aside class='case-rail'>
+        <div class='case-rail-inner'>
+          <p class='case-rail-label'>In this case</p>
+          <nav aria-label='案例章节'>
+            {
+              study.sections.map((section) => (
+                <a href={`#${section.id}`}>{section.title}</a>
+              ))
+            }
+            <a href='#evidence'>证据</a>
+          </nav>
+        </div>
+      </aside>
+
+      <article class='case-article'>
+        {
+          study.sections.map((section) => (
+            <section id={section.id}>
+              <h2>{section.title}</h2>
+              {section.paragraphs?.map((paragraph) => <p>{paragraph}</p>)}
+              {section.bullets && (
+                <ul>
+                  {section.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+              )}
+              {section.id === 'system' && (
+                <div class='case-flow' style={`--case-flow-cols:${study.architecture.length}`} aria-label='系统链路'>
+                  {study.architecture.map((node, index) => (
+                    <div class='case-flow-node'>
+                      <span>{String(index + 1).padStart(2, '0')}</span>
+                      <strong>{node.label}</strong>
+                      <small>{node.note}</small>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </section>
+          ))
+        }
+
+        <section id='evidence'>
+          <h2>证据</h2>
+          <dl class='case-evidence'>
+            {
+              study.evidence.map((item) => (
+                <div>
+                  <dt>{item.claim}</dt>
+                  <dd>{item.value}</dd>
+                  <dd>
+                    <a
+                      href={item.source.href}
+                      target={item.source.external ? '_blank' : undefined}
+                      rel={item.source.external ? 'noopener noreferrer' : undefined}
+                    >
+                      {item.source.label} ↗
+                    </a>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </section>
+      </article>
+    </div>
+
+    <p class='case-back'>
+      <a href='/cases/' data-astro-prefetch>← 返回项目案例</a>
+    </p>
+  </main>
+</BaseLayout>

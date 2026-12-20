@@ -1,0 +1,62 @@
+---
+interface Props {
+  class?: string
+  title?: string
+}
+
+const { class: className, title = 'FIQ 标志' } = Astro.props
+const decorative = title === ''
+---
+
+<svg
+  class={className}
+  viewBox='0 0 512 512'
+  fill='none'
+  xmlns='http://www.w3.org/2000/svg'
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  aria-label={decorative ? undefined : title}
+>
+  <g stroke='var(--fiq-mark-accent, #659eb9)' stroke-width='3'>
+    <ellipse cx='256' cy='256' rx='190' ry='70' transform='rotate(0 256 256)' opacity='0.9' />
+    <ellipse cx='256' cy='256' rx='190' ry='70' transform='rotate(60 256 256)' opacity='0.55' />
+    <ellipse
+      cx='256'
+      cy='256'
+      rx='190'
+      ry='70'
+      transform='rotate(120 256 256)'
+      opacity='0.55'
+      stroke-dasharray='36 18 8 18'
+    />
+  </g>
+
+  <circle
+    cx='256'
+    cy='256'
+    r='94'
+    stroke='var(--fiq-mark-ink, #dbeafe)'
+    stroke-width='2'
+    opacity='0.28'
+  />
+
+  <!-- terminal prompt: >_ -->
+  <path
+    d='M222 224L266 256L222 288'
+    stroke='var(--fiq-mark-ink, #dbeafe)'
+    stroke-width='13'
+    stroke-linecap='round'
+    stroke-linejoin='round'
+  />
+  <path
+    d='M280 288H322'
+    stroke='var(--fiq-mark-ink, #dbeafe)'
+    stroke-width='13'
+    stroke-linecap='round'
+  />
+
+  <!-- three bodies, one per stance -->
+  <circle cx='256' cy='60' r='15' fill='var(--fiq-mark-warn, #f2b84b)' />
+  <circle cx='420' cy='352' r='15' fill='var(--fiq-mark-accent, #659eb9)' />
+  <circle cx='92' cy='352' r='15' fill='var(--fiq-mark-ink, #dbeafe)' />
+</svg>

@@ -1,0 +1,529 @@
+---
+import PageLayout from '@/layouts/BaseLayout.astro'
+
+const meta = {
+  title: '双语导读：Education and Upward Social Mobility in China',
+  description:
+    '金津《Education and Upward Social Mobility in China》的原创双语阅读导读：章节地图、三层阶级支配、三阶反身性、三组学生、关键概念与短引文。不是译文，不提供 PDF。'
+}
+
+const chapters = [
+  {
+    no: '01',
+    zh: '问题与方法：为什么研究“例外”、为什么用阶级视角、为什么是中国；17 人、四所精英大学、三轮生命史。',
+    en: 'Question and method: why study “exceptions”, why a class perspective, why China; 17 students, four elite universities, three rounds of life-story interviews.'
+  },
+  {
+    no: '02—03',
+    zh: '理论底座：惯习、资本、场域、符号暴力；从支配社会学走向解放社会学。',
+    en: 'Theoretical grounding: habitus, capital, field, symbolic violence; from a sociology of domination toward a sociology of emancipation.'
+  },
+  {
+    no: '04',
+    zh: '两个世界：匮乏、自卑、无力、归属、异己五种感觉；认同、去认同与和解。',
+    en: 'Two worlds: the five senses of deficit, inferiority, incompetence, us and otherness; identification, disidentification and reconciliation.'
+  },
+  {
+    no: '05',
+    zh: '优绩主义的光与影：高成就身份、去阶级化、“第三阶级”、学校场域如何强化距离。',
+    en: 'Lights and shadows of meritocracy: the high-achieving identity, declassing, the “third class”, and how the school field reinforces distance.'
+  },
+  {
+    no: '06',
+    zh: '三种人：优绩主义组、适应组、超越组；“调过音的惯习”及其资本条件。',
+    en: 'Three groups: meritocratic, adaptive and transcending; the “toned habitus” and its conditions of capital.'
+  },
+  {
+    no: '07',
+    zh: '三层支配、三阶反身性；为什么个人例外撑不起解放，最后落到共同化与集体改变。',
+    en: 'Three levels of domination and three orders of reflexivity; why individual exceptions cannot carry emancipation, and why the book turns to commoning.'
+  }
+] as const
+
+const terms = [
+  ['habitus', '惯习', '被社会结构塑造、又反过来生成实践和感知的持久倾向系统。'],
+  ['capital', '资本', '经济、社会、文化等可积累、可转换的资源；资本不仅约束选择，也塑造人怎样理解选择。'],
+  ['field', '场域', '有自身规则、位置和斗争的关系空间；学校、精英大学都是场域。'],
+  ['symbolic violence', '符号暴力', '被支配者用支配者的分类和评价来理解自己，把不平等体验为个人不足。'],
+  ['meritocracy', '优绩主义', '把成绩、努力和能力当作分配价值与机会的主要标准，并把结构问题翻译成个人能力问题。'],
+  ['reflexivity', '反身性', '回看自身位置、条件和选择的能力；书里强调它本身也有阶级条件。'],
+  ['divided habitus', '分裂惯习', '在工人阶级与精英大学两种文化之间被撕扯、协商的惯习。'],
+  ['toned habitus', '调过音的惯习', '在两种世界之间形成反身距离、重新调校过的惯习；只出现在极少数案例里。'],
+  ['third class', '第三阶级', '向上流动后既不属于工人阶级、也没有真正进入中产的夹层位置。'],
+  ['commoning', '共同化', '通过相互理解、支持、连接和共同实践来改变关系，而不是靠孤立的个人超越。']
+] as const
+
+const rightsNoteZh =
+  '本页是原创阅读导读，不是原书译文、缩写版或复制件。短引文仅用于评论和说明，版权归作者与出版社所有；本页不提供 PDF，也不提供逐章翻译。超过合理引用范围的复用，需向 Routledge / Taylor & Francis 申请许可。'
+const rightsNoteEn =
+  'This is an original reading companion, not a translation, abridged edition or reproduction of the book. Short quotations are used for commentary and criticism only; all rights remain with the author and publisher. No PDF or chapter-by-chapter translation is provided here. Reuse beyond fair quotation requires permission from Routledge / Taylor & Francis.'
+---
+
+<PageLayout {meta} highlightColor='#659EB9'>
+  <main class='reading-page'>
+    <header class='reading-hero'>
+      <p class='reading-eyebrow'>READING COMPANION / 双语导读</p>
+      <h1>向上的流动，还是优绩的循环？</h1>
+      <p class='reading-book-title'>
+        <em>Education and Upward Social Mobility in China: Imagining Positive Sociology with
+        Bourdieu</em>
+      </p>
+      <p class='reading-meta'>
+        Jin Jin / 金津 · Routledge, 2025 · DOI
+        <a href='https://doi.org/10.4324/9781003458579' target='_blank' rel='noopener noreferrer'>
+          10.4324/9781003458579
+        </a>
+      </p>
+      <p class='reading-lede'>
+        一份中英文阅读导读：用章节地图、三层阶级支配、三阶反身性和三组学生，帮助读者进入金津对
+        17 名“寒门贵子”的研究。它不是书评的替代，也不是原书的翻译。
+      </p>
+      <p class='reading-lede-en'>
+        A bilingual reading companion: a chapter map, three levels of class domination, three
+        orders of reflexivity and three groups of students. It is neither a substitute for the
+        book nor a translation of it.
+      </p>
+      <p class='reading-notice'>
+        <strong>阅读边界 / Scope.</strong>
+        {rightsNoteZh}
+      </p>
+    </header>
+
+    <section class='reading-section' aria-labelledby='how-to-read'>
+      <h2 id='how-to-read'>01 / 怎么读 <span>How to read</span></h2>
+      <div class='reading-columns'>
+        <div lang='zh-CN'>
+          <ol>
+            <li><strong>先读第 1、7 章。</strong>第 1 章给问题和样本，第 7 章给答案和限制；先知道作者要反驳什么，再进入经验材料。</li>
+            <li><strong>再读第 2—3 章。</strong>把惯习、资本、场域、符号暴力四个词的分工弄清楚，否则第 4—6 章会把“结构”和“能动性”混成一团。</li>
+            <li><strong>最后读第 4—6 章。</strong>第 4 章看“两个世界”，第 5 章看优绩主义如何生产“第三阶级”，第 6 章看三种人和“调过音的惯习”。</li>
+            <li><strong>带着一个问题读：</strong>向上流动之后，人得到的是自由，还是更精致的规训？</li>
+          </ol>
+        </div>
+        <div lang='en'>
+          <ol>
+            <li><strong>Read Chapters 1 and 7 first.</strong> Chapter 1 sets up the question and sample; Chapter 7 states the answer and its limits.</li>
+            <li><strong>Then read Chapters 2–3.</strong> Clarify how habitus, capital, field and symbolic violence divide the analytical labour.</li>
+            <li><strong>Finally read Chapters 4–6.</strong> Chapter 4 is “two worlds”; Chapter 5 shows how meritocracy produces the “third class”; Chapter 6 presents three groups and the “toned habitus”.</li>
+            <li><strong>Read with one question:</strong> after upward mobility, is a person freer, or more finely disciplined?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class='reading-section' aria-labelledby='chapter-map'>
+      <h2 id='chapter-map'>02 / 章节地图 <span>Chapter map</span></h2>
+      <div class='reading-table-wrap'>
+        <table class='reading-table'>
+          <thead>
+            <tr>
+              <th scope='col'>章 / Ch.</th>
+              <th scope='col'>中文</th>
+              <th scope='col'>English</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              chapters.map((chapter) => (
+                <tr>
+                  <td class='reading-chapter-no'>{chapter.no}</td>
+                  <td lang='zh-CN'>{chapter.zh}</td>
+                  <td lang='en'>{chapter.en}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class='reading-section' aria-labelledby='frameworks'>
+      <h2 id='frameworks'>03 / 三个框架 <span>Three frameworks</span></h2>
+      <div class='reading-columns'>
+        <div lang='zh-CN'>
+          <h3>三层阶级支配</h3>
+          <p><strong>第一层：具体结构劣势。</strong>经济、社会、文化资本不足，以及城乡、区域和家庭条件的差异。</p>
+          <p><strong>第二层：符号暴力与优绩主义。</strong>分类、评价和承认；成绩好被当成“有价值”，失败被解释成个人不努力。</p>
+          <p><strong>第三层：反身性的偶然性。</strong>能不能反思、能不能超越，本身也被资本和社会化条件塑造。</p>
+
+          <h3>三阶反身性</h3>
+          <p><strong>一阶：</strong>应对具体约束和位置错位。<strong>二阶：</strong>识别并拒绝符号暴力。<strong>三阶：</strong>看见“反思能力”自身的条件；作者对个人层面的第三阶保持怀疑，最后转向共同化。</p>
+
+          <h3>三组学生</h3>
+          <p><strong>优绩主义组：</strong>继续执行优绩逻辑，反思反而巩固既有惯习。<strong>适应组：</strong>看见问题，但很难把反思变成行动。<strong>超越组：</strong>只有 3 人，形成“调过音的惯习”；依赖家庭、城市、遇到“不同的他者”和自我工作等条件。</p>
+        </div>
+        <div lang='en'>
+          <h3>Three levels of class domination</h3>
+          <p><strong>First: concrete structural disadvantage.</strong> Unequal economic, social and cultural capital, compounded by rural/urban, regional and family conditions.</p>
+          <p><strong>Second: symbolic violence and meritocracy.</strong> Classification, evaluation and recognition; good grades become “worth”, while failure is read as personal laziness.</p>
+          <p><strong>Third: the contingency of reflexivity.</strong> The very capacity to reflect and transcend is shaped by capital and socialisation.</p>
+
+          <h3>Three orders of reflexivity</h3>
+          <p><strong>First order:</strong> coping with concrete constraints and dislocation. <strong>Second order:</strong> recognising and refusing symbolic violence. <strong>Third order:</strong> seeing the conditions of reflexivity itself; the book is sceptical of individual third-order reflexivity and turns to commoning.</p>
+
+          <h3>Three groups</h3>
+          <p><strong>Meritocratic:</strong> continues to enact meritocratic logic; reflexivity reinforces the existing habitus. <strong>Adaptive:</strong> sees the problem but struggles to turn reflection into action. <strong>Transcending:</strong> only three students, with a “toned habitus” dependent on family, city, encounters with “different others” and self-work.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='reading-section' aria-labelledby='concepts'>
+      <h2 id='concepts'>04 / 关键概念 <span>Key concepts</span></h2>
+      <div class='reading-table-wrap'>
+        <table class='reading-table reading-terms'>
+          <thead>
+            <tr>
+              <th scope='col'>Term</th>
+              <th scope='col'>中文</th>
+              <th scope='col'>导读</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              terms.map(([term, zh, note]) => (
+                <tr>
+                  <td><code>{term}</code></td>
+                  <td lang='zh-CN'>{zh}</td>
+                  <td lang='zh-CN'>{note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class='reading-section' aria-labelledby='quotations'>
+      <h2 id='quotations'>05 / 两句原文 <span>Two short quotations</span></h2>
+      <div class='reading-quotes'>
+        <blockquote>
+          <p>“Meritocracy creates the illusion that class does not matter and can be transcended by performance.”</p>
+          <cite>Jin Jin, <em>Education and Upward Social Mobility in China</em>, p. 108</cite>
+          <p class='reading-paraphrase' lang='zh-CN'>中文释义：优绩主义制造了“阶级不重要、成绩可以超越出身”的幻觉。</p>
+        </blockquote>
+        <blockquote>
+          <p>“Freedom is not something given: it is something you conquer – collectively.”</p>
+          <cite>Bourdieu, quoted in Jin Jin, p. 169</cite>
+          <p class='reading-paraphrase' lang='zh-CN'>中文释义：自由不是被给予的，而是集体争取来的。</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class='reading-section' aria-labelledby='questions'>
+      <h2 id='questions'>06 / 讨论问题 <span>Questions</span></h2>
+      <div class='reading-columns'>
+        <div lang='zh-CN'>
+          <ul>
+            <li>如果“例外”本身也是被结构生产出来的，个人的努力还剩下什么意义？</li>
+            <li>“反思”在什么条件下会挑战结构，在什么条件下反而会加固结构？</li>
+            <li>把“共同化”作为解放的落点，是理论上的退让，还是更现实的政治判断？</li>
+            <li>一本研究中国精英大学工人阶级学生的书，对 AI 工程和“优绩主义式评价”有什么可迁移的提醒？</li>
+          </ul>
+        </div>
+        <div lang='en'>
+          <ul>
+            <li>If “exceptions” are themselves produced by structure, what remains of individual effort?</li>
+            <li>When does reflexivity challenge domination, and when does it consolidate it?</li>
+            <li>Is “commoning” a theoretical retreat or a more realistic political judgement?</li>
+            <li>What can a study of working-class students at Chinese elite universities teach AI engineering and meritocratic evaluation?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class='reading-footer'>
+      <p lang='zh-CN'>{rightsNoteZh}</p>
+      <p lang='en'>{rightsNoteEn}</p>
+      <p>
+        <a href='/2026/12/17/2026-12-17-03-upward-mobility-meritocracy/'>回到书评 / Back to the review</a>
+        {' · '}
+        <a href='https://doi.org/10.4324/9781003458579' target='_blank' rel='noopener noreferrer'>
+          Routledge DOI ↗
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <style>
+    .reading-page {
+      --reading-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --reading-serif: 'Noto Serif SC', 'Songti SC', 'SimSun', serif;
+      max-width: 76rem;
+      margin: 0 auto;
+      padding: 2.5rem 0 4rem;
+    }
+
+    .reading-hero {
+      max-width: 58rem;
+      margin-bottom: 3rem;
+    }
+
+    .reading-eyebrow {
+      margin: 0 0 0.7rem;
+      color: hsl(var(--primary));
+      font-family: var(--reading-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    .reading-hero h1 {
+      margin: 0;
+      color: hsl(var(--foreground));
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+      line-height: 1.15;
+    }
+
+    .reading-book-title {
+      max-width: 48rem;
+      margin: 1rem 0 0;
+      color: hsl(var(--muted-foreground));
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .reading-meta {
+      margin: 0.55rem 0 0;
+      color: hsl(var(--muted-foreground));
+      font-family: var(--reading-mono);
+      font-size: 0.75rem;
+      line-height: 1.7;
+    }
+
+    .reading-meta a,
+    .reading-footer a {
+      color: hsl(var(--primary));
+      text-decoration: none;
+    }
+
+    .reading-meta a:hover,
+    .reading-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .reading-lede,
+    .reading-lede-en {
+      max-width: 64rem;
+      margin: 1.4rem 0 0;
+      color: hsl(var(--foreground) / 0.82);
+      font-size: 0.95rem;
+      line-height: 1.9;
+    }
+
+    .reading-lede-en {
+      margin-top: 0.55rem;
+      color: hsl(var(--muted-foreground));
+      font-size: 0.88rem;
+    }
+
+    .reading-notice {
+      margin: 1.5rem 0 0;
+      padding: 0.9rem 1rem;
+      border: 1px dashed hsl(var(--border));
+      border-radius: 0.5rem;
+      color: hsl(var(--muted-foreground));
+      font-size: 0.78rem;
+      line-height: 1.8;
+    }
+
+    .reading-section {
+      padding: 2rem 0;
+      border-top: 1px solid hsl(var(--border));
+    }
+
+    .reading-section h2 {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin: 0 0 1.25rem;
+      color: hsl(var(--foreground));
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .reading-section h2 span {
+      color: hsl(var(--muted-foreground));
+      font-family: var(--reading-mono);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .reading-section h3 {
+      margin: 1.2rem 0 0.45rem;
+      color: hsl(var(--foreground));
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .reading-section h3:first-child {
+      margin-top: 0;
+    }
+
+    .reading-section p,
+    .reading-section li {
+      color: hsl(var(--foreground) / 0.82);
+      font-size: 0.9rem;
+      line-height: 1.85;
+    }
+
+    .reading-section p {
+      margin: 0.45rem 0;
+    }
+
+    .reading-section ol,
+    .reading-section ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .reading-section li + li {
+      margin-top: 0.45rem;
+    }
+
+    .reading-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .reading-columns > div {
+      min-width: 0;
+    }
+
+    .reading-table-wrap {
+      overflow-x: auto;
+      border: 1px solid hsl(var(--border));
+      border-radius: 0.65rem;
+    }
+
+    .reading-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      line-height: 1.7;
+    }
+
+    .reading-table th,
+    .reading-table td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid hsl(var(--border));
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .reading-table th {
+      color: hsl(var(--muted-foreground));
+      font-family: var(--reading-mono);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .reading-table td {
+      color: hsl(var(--foreground) / 0.84);
+    }
+
+    .reading-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .reading-chapter-no {
+      color: hsl(var(--primary)) !important;
+      font-family: var(--reading-mono);
+      font-size: 0.72rem !important;
+      white-space: nowrap;
+    }
+
+    .reading-terms td:first-child {
+      white-space: nowrap;
+    }
+
+    .reading-terms code {
+      color: hsl(var(--primary));
+      font-size: 0.78rem;
+    }
+
+    .reading-quotes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .reading-quotes blockquote {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      border-left: 2px solid hsl(var(--primary));
+      background: hsl(var(--muted) / 0.45);
+    }
+
+    .reading-quotes blockquote p {
+      margin: 0;
+      color: hsl(var(--foreground));
+      font-family: var(--reading-serif);
+      font-size: 0.95rem;
+      line-height: 1.8;
+    }
+
+    .reading-quotes cite {
+      display: block;
+      margin-top: 0.6rem;
+      color: hsl(var(--muted-foreground));
+      font-family: var(--reading-mono);
+      font-size: 0.68rem;
+      font-style: normal;
+      line-height: 1.6;
+    }
+
+    .reading-paraphrase {
+      margin-top: 0.7rem !important;
+      color: hsl(var(--muted-foreground)) !important;
+      font-family: var(--font-satoshi), 'Noto Sans SC', 'Microsoft YaHei', sans-serif !important;
+      font-size: 0.8rem !important;
+    }
+
+    .reading-footer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid hsl(var(--border));
+      color: hsl(var(--muted-foreground));
+      font-size: 0.75rem;
+      line-height: 1.8;
+    }
+
+    .reading-footer p {
+      margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .reading-page {
+        padding-top: 1.5rem;
+      }
+
+      .reading-columns {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .reading-quotes {
+        grid-template-columns: 1fr;
+      }
+
+      .reading-section {
+        padding: 1.5rem 0;
+      }
+
+      .reading-table th,
+      .reading-table td {
+        padding: 0.6rem 0.65rem;
+      }
+    }
+  </style>
+</PageLayout>

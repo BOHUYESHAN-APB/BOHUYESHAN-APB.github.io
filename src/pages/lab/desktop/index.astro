@@ -1,0 +1,128 @@
+---
+import DesktopLayout from '@/layouts/DesktopLayout.astro'
+import '@/assets/styles/desktop.css'
+
+const meta = {
+  title: '桌面',
+  description: 'KDE Plasma 风格的网页模拟桌面：登录、开始菜单、窗口，以及嵌套的博客。'
+}
+---
+
+<DesktopLayout {meta}>
+  <main id='kd' class='kd' data-pagefind-ignore>
+    <section id='kd-login' class='kd-login' aria-label='登录'>
+      <div class='kd-login-card'>
+        <div class='kd-login-avatar' aria-hidden='true'>B</div>
+        <h1>BoHuYeShan</h1>
+        <p class='kd-login-sub'>KDE Plasma · 模拟桌面</p>
+        <form id='kd-login-form' class='kd-login-form'>
+          <label for='kd-password'>密码</label>
+          <input
+            id='kd-password'
+            type='password'
+            autocomplete='off'
+            placeholder='任意密码，或直接回车'
+          />
+          <button type='submit'>登录</button>
+        </form>
+        <p class='kd-login-hint'>
+          这是模拟登录：密码不校验、不发送、不保存。会话只存在当前标签页。
+        </p>
+        <a class='kd-login-back' href='/lab/'>← 返回实验室</a>
+      </div>
+    </section>
+
+    <section
+      id='kd-desktop'
+      class='kd-desktop'
+      data-wallpaper='aurora'
+      aria-label='桌面'
+      tabindex='-1'
+      hidden
+    >
+      <div class='kd-wallpaper' aria-hidden='true'></div>
+      <div id='kd-icons' class='kd-icons' aria-label='桌面图标'></div>
+      <div id='kd-windows' class='kd-windows'></div>
+
+      <footer class='kd-panel'>
+        <button
+          id='kd-start'
+          class='kd-start'
+          type='button'
+          aria-label='开始菜单'
+          aria-expanded='false'
+          aria-controls='kd-menu'
+        >
+          <span class='kd-start-k' aria-hidden='true'>K</span>
+        </button>
+        <div id='kd-tasks' class='kd-tasks' aria-label='打开的任务'></div>
+        <div class='kd-tray'>
+          <button
+            id='kd-theme-btn'
+            class='kd-tray-btn'
+            type='button'
+            aria-label='切换主题'
+            title='切换主题'
+          >
+            ☀
+          </button>
+          <button
+            id='kd-lock-btn'
+            class='kd-tray-btn'
+            type='button'
+            aria-label='锁定桌面'
+            title='锁定桌面'
+          >
+            ⏻
+          </button>
+          <time id='kd-clock' class='kd-clock'></time>
+        </div>
+      </footer>
+
+      <div id='kd-menu' class='kd-menu' aria-label='开始菜单' hidden>
+        <div class='kd-menu-head'>
+          <span class='kd-menu-avatar' aria-hidden='true'>B</span>
+          <div class='kd-menu-user'>
+            <strong>BoHuYeShan</strong>
+            <span>Plasma（模拟会话）</span>
+          </div>
+        </div>
+        <input
+          id='kd-menu-search'
+          class='kd-menu-search'
+          type='search'
+          placeholder='搜索应用…'
+          aria-label='搜索应用'
+        />
+        <div id='kd-menu-grid' class='kd-menu-grid'></div>
+        <p id='kd-menu-empty' class='kd-menu-empty' hidden>没有匹配的应用</p>
+        <div class='kd-menu-foot'>
+          <button class='kd-menu-action' type='button' data-kd-action='lock'>锁定</button>
+          <button class='kd-menu-action' type='button' data-kd-action='logout'>注销</button>
+          <button class='kd-menu-action kd-danger' type='button' data-kd-action='shutdown'>
+            关机
+          </button>
+          <a class='kd-menu-action' href='/lab/'>返回实验室</a>
+        </div>
+      </div>
+    </section>
+
+    <div id='kd-shutdown' class='kd-shutdown' hidden>
+      <div class='kd-shutdown-card'>
+        <div class='kd-shutdown-ring' aria-hidden='true'></div>
+        <p id='kd-shutdown-status' class='kd-shutdown-status' aria-live='polite'>正在关机…</p>
+        <button id='kd-reboot' class='kd-reboot' type='button' hidden>重新开机</button>
+      </div>
+    </div>
+
+    <noscript>
+      <p class='kd-noscript'>需要 JavaScript 才能进入模拟桌面。<a href='/lab/'>返回实验室</a></p>
+    </noscript>
+  </main>
+
+  <script>
+    import { initDesktop } from '@/lib/desktop/desktop'
+
+    initDesktop()
+  </script>
+</DesktopLayout>
