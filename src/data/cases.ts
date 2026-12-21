@@ -67,13 +67,13 @@ export const caseIndex: CaseIndexItem[] = [
   },
   {
     number: '02',
-    title: 'Linxira Bio SDK',
-    kicker: 'Local-first bioinformatics',
-    summary: '一套本地优先的生信执行引擎，CLI、桌面 UI、MCP 与 Python SDK 共用同一份能力契约。',
-    domain: '生信工具链',
-    status: '已发布',
-    href: '/cases/linxira-bio-sdk/',
-    detail: true
+    title: 'Linxira Knowledge Base',
+    kicker: 'Local-first knowledge base',
+    summary: 'Rust 本地/团队知识库：分层上下文、混合检索、带引用的回答、模型网关与计量，自托管运行。',
+    domain: '知识库 / 检索',
+    status: 'Rust / 自托管',
+    href: 'https://github.com/Linxira-OS/linxira-knowledge-base',
+    external: true
   },
   {
     number: '03',
@@ -87,35 +87,16 @@ export const caseIndex: CaseIndexItem[] = [
   },
   {
     number: '04',
-    title: 'flygo',
-    kicker: 'AI for Science',
-    summary: '用真实果蝇连接组仿真两只大脑下五子棋：166,700 个神经元、25,582,938 个突触。',
-    domain: '连接组 / 仿真',
-    status: '实验',
-    href: 'https://github.com/BOHUYESHAN-APB/flygo',
-    external: true
-  },
-  {
-    number: '05',
-    title: '荞麦籽粒检测',
-    kicker: 'Applied computer vision',
-    summary: 'PP-YOLOE+ 荞麦籽粒检测与多端推理；树莓派 5 上 NCNN 307ms、ONNX 561ms。',
-    domain: '视觉 / 边缘推理',
-    status: '开源',
-    href: 'https://github.com/BOHUYESHAN-APB/Buckwheat-seed-quality',
-    external: true
-  },
-  {
-    number: '06',
-    title: '菌落计数',
-    kicker: 'Microscopy vision',
-    summary: 'CNN 菌落检测、分类计数与抑菌圈分析；公开仓库只含少量实现，模型和完整系统需单独联系。配套发明专利 202510091154.4。',
-    domain: '视觉 / 科研工具',
-    status: '专利 / 部分公开',
-    href: 'https://github.com/BOHUYESHAN-APB/CNN-MicroAI-Colony',
-    external: true
+    title: 'Linxira Bio SDK',
+    kicker: 'Local-first bioinformatics',
+    summary: '一套本地优先的生信执行引擎，CLI、桌面 UI、MCP 与 Python SDK 共用同一份能力契约。',
+    domain: '生信工具链',
+    status: '已发布',
+    href: '/cases/linxira-bio-sdk/',
+    detail: true
   }
 ]
+
 
 export const caseStudies: CaseStudy[] = [
   {

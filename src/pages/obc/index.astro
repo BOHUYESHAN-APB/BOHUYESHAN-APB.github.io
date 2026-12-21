@@ -1,0 +1,126 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/cases.css'
+import { obcCases } from '../../data/obc'
+
+const meta = {
+  title: 'OBC 交付案例',
+  description:
+    '经过脱敏的对外交付案例：问题、交付成果、交付版本、相关文章与维护策略。客户名称、数据和生产环境不公开。'
+}
+---
+
+<BaseLayout {meta} bodyClass='case-page'>
+  <main class='case-shell'>
+    <header>
+      <p class='case-eyebrow'>OBC / Client delivery</p>
+      <h1 class='case-display'>交付案例：问题、版本与维护</h1>
+      <p class='case-lede'>
+        这里放已经脱敏的对外交付。只写问题、交付物、版本和维护策略；客户名称、账号、生产数据、内部截图都不公开。案例能不能写，先看客户是否允许，再看脱敏是否彻底。
+      </p>
+      <p class='case-note'>可接的交付方向：系统与基础设施、Agent / Harness、知识库与检索、数据管线、传统工科软件、仿真、控制与自动化。领域不限于生物。</p>
+
+      <nav class='case-subnav' aria-label='案例分类'>
+        <a href='/cases/' data-astro-prefetch>开源项目</a>
+        <a href='/obc/' aria-current='page'>OBC 交付</a>
+      </nav>
+    </header>
+
+    <section class='case-section' aria-labelledby='obc-index-title'>
+      <div class='case-section-head'>
+        <h2 id='obc-index-title'>案例索引</h2>
+        <span>Sanitized / OBC</span>
+      </div>
+
+      {
+        obcCases.length > 0 ? (
+          <ol class='case-list'>
+            {obcCases.map((item) => (
+              <li>
+                <a class='case-row' href={`/obc/${item.slug}/`} data-astro-prefetch>
+                  <span class='case-row-number'>{item.number}</span>
+                  <span>
+                    <p class='case-row-kicker'>
+                      {item.sector} · {item.period}
+                    </p>
+                    <h2 class='case-row-title'>{item.clientLabel}</h2>
+                    <p class='case-row-summary'>{item.problem}</p>
+                  </span>
+                  <span class='case-row-meta'>
+                    <span>{item.version}</span>
+                    <span>{item.status}</span>
+                  </span>
+                  <span class='case-row-arrow' aria-hidden='true'>→</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div class='case-empty'>
+            <p>
+              第一批案例正在脱敏整理。每个案例会按下面的字段展开，不会出现客户名称、生产截图或可识别的业务数据。
+            </p>
+          </div>
+        )
+      }
+    </section>
+
+    <section class='case-section' aria-labelledby='obc-fields-title'>
+      <div class='case-section-head'>
+        <h2 id='obc-fields-title'>每个案例写什么</h2>
+        <span>Case schema</span>
+      </div>
+      <div class='obc-schema'>
+        <div>
+          <span>01</span>
+          <strong>我们解决的问题</strong>
+          <p>原来的流程哪里卡住，约束是什么，为什么不能只靠买一个工具。</p>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>交付成果</strong>
+          <p>软件、部署、文档、测试、培训、验收材料；交付到什么程度。</p>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>交付版本</strong>
+          <p>版本号、交付日期、运行环境、后续版本和维护分支。</p>
+        </div>
+        <div>
+          <span>04</span>
+          <strong>具体的文章</strong>
+          <p>和该项目对应的技术文章、设计说明、发布记录或复盘；没有公开文章就写“内部文档”。</p>
+        </div>
+        <div>
+          <span>05</span>
+          <strong>维护策略</strong>
+          <p>维护文档、工单入口、Zeta Bot 自动修复、人工审批、版本与回滚。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class='case-section' aria-labelledby='obc-maintenance-title'>
+      <div class='case-section-head'>
+        <h2 id='obc-maintenance-title'>维护策略</h2>
+        <span>Delivery includes maintenance</span>
+      </div>
+      <p class='case-note'>
+        每个交付项目都带维护文档和一套可执行的工单入口；Zeta Bot 负责复现、补丁、测试和提交，人负责审批与发布。目标不是“零售后”，而是把售后从人肉响应变成可审计的修复流程。
+      </p>
+      <ul class='case-inline-list'>
+        <li>维护文档 + Runbook</li>
+        <li>工单/Issue intake</li>
+        <li>Zeta Bot 复现与修复</li>
+        <li>人工审批与发布</li>
+      </ul>
+      <p class='case-note'>
+        <a href='/obc/maintenance/' data-astro-prefetch>完整维护方案 →</a>
+      </p>
+    </section>
+
+    <section class='case-cta' aria-label='联系'>
+      <p>有交付需求，或者想先讨论一个问题？把约束、环境和期望版本写清楚。</p>
+      <a href='/contact/' data-astro-prefetch>讨论一个具体问题 →</a>
+    </section>
+  </main>
+</BaseLayout>

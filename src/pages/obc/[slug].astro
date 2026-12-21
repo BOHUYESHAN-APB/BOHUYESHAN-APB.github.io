@@ -1,0 +1,77 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/cases.css'
+import { obcCases } from '../../data/obc'
+import type { ObcCase } from '../../data/obc'
+
+export function getStaticPaths() {
+  return obcCases.map((item) => ({
+    params: { slug: item.slug },
+    props: { item }
+  }))
+}
+
+interface Props {
+  item: ObcCase
+}
+
+const { item } = Astro.props
+const meta = {
+  title: `${item.clientLabel} · OBC 交付案例`,
+  description: item.problem
+}
+---
+
+<BaseLayout {meta} bodyClass='case-page'>
+  <main class='case-shell'>
+    <header class='case-detail-head'>
+      <div>
+        <p class='case-eyebrow'>OBC {item.number} / {item.sector}</p>
+        <h1 class='case-detail-title'>{item.clientLabel}</h1>
+        <p class='case-detail-subtitle'>{item.problem}</p>
+      </div>
+      <dl class='case-meta'>
+        <div><dt>Sector</dt><dd>{item.sector}</dd></div>
+        <div><dt>Period</dt><dd>{item.period}</dd></div>
+        <div><dt>Version</dt><dd>{item.version}</dd></div>
+        <div><dt>Status</dt><dd>{item.status}</dd></div>
+      </dl>
+    </header>
+
+    <div class='case-detail-body'>
+      <aside class='case-rail'>
+        <div class='case-rail-inner'>
+          <p class='case-rail-label'>In this case</p>
+          <nav aria-label='案例章节'>
+            <a href='#deliverables'>交付成果</a>
+            <a href='#maintenance'>维护策略</a>
+            <a href='#articles'>具体文章</a>
+          </nav>
+        </div>
+      </aside>
+      <article class='case-article'>
+        <section id='deliverables'>
+          <h2>交付成果</h2>
+          <ul>{item.deliverables.map((deliverable) => <li>{deliverable}</li>)}</ul>
+        </section>
+        <section id='maintenance'>
+          <h2>维护策略</h2>
+          <p>{item.maintenance}</p>
+          <p><a href='/obc/maintenance/'>完整维护方案 →</a></p>
+        </section>
+        <section id='articles'>
+          <h2>具体文章</h2>
+          <ul>
+            {item.articles.map((article) => (
+              <li>
+                {article.href ? <a href={article.href}>{article.label}</a> : article.label}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </article>
+    </div>
+
+    <p class='case-back'><a href='/obc/' data-astro-prefetch>← 返回 OBC 交付</a></p>
+  </main>
+</BaseLayout>

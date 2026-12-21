@@ -32,6 +32,14 @@ const {
     <ThemeProvider />
     <script is:inline>
       try {
+        const preferred = (navigator.languages && navigator.languages[0]) || navigator.language || 'zh'
+        if (String(preferred).toLowerCase().startsWith('en')) {
+          document.documentElement.dataset.uiLang = 'en'
+        }
+      } catch {}
+    </script>
+    <script is:inline>
+      try {
         const forceSplash = new URLSearchParams(location.search).has('splash')
         if (!forceSplash && sessionStorage.getItem('bhys-splash-seen') === '1') document.documentElement.classList.add('splash-seen')
       } catch {}
@@ -102,32 +110,57 @@ const {
     </style>
 
     <script is:inline>
-      // 顶部导航：把“关于”变成下拉，联系与支持只从二级菜单进入。
+      // 顶部导航：按浏览器 UI 语言切换固定标签；关于下拉收纳联系与支持。
       ;(() => {
         const menu = document.getElementById('headerExpandContent')
         if (!menu) return
-        const about = [...menu.querySelectorAll('a')].find((link) => link.textContent?.trim() === '关于')
-        if (!about) return
+        const english = document.documentElement.dataset.uiLang === 'en'
+        const labels = new Map([
+          ['/blog/', ['博客', 'Blog']],
+          ['/cases/', ['案例', 'Case Studies']],
+          ['/lab/', ['实验室', 'Lab']],
+          ['/archives/', ['归档', 'Archive']],
+          ['/photos/', ['摄影', 'Photography']],
+          ['/about/', ['关于', 'About']],
+          ['/contact/', ['联系', 'Contact']],
+          ['/support/', ['支持', 'Support']]
+        ])
+        const setLabel = (link, pair) => {
+          if (!pair) return
+          link.textContent = english ? pair[1] : pair[0]
+          link.lang = english ? 'en' : 'zh-CN'
+        }
+
+        const about = menu.querySelector('a[href="/about/"]')
+        if (!(about instanceof HTMLAnchorElement)) return
 
         const details = document.createElement('details')
         details.className = 'nav-about'
         const summary = document.createElement('summary')
         summary.className = 'nav-about__summary'
-        summary.textContent = '关于'
+        summary.textContent = english ? 'About' : '关于'
         const panel = document.createElement('div')
         panel.className = 'nav-about__panel'
-        for (const [label, href] of [
-          ['关于我', '/about/'],
-          ['联系', '/contact/'],
-          ['支持', '/support/']
+        for (const [label, labelEn, href] of [
+          ['关于我', 'About me', '/about/'],
+          ['联系', 'Contact', '/contact/'],
+          ['支持', 'Support', '/support/']
         ]) {
           const link = document.createElement('a')
           link.href = href
-          link.textContent = label
+          link.textContent = english ? labelEn : label
+          link.lang = english ? 'en' : 'zh-CN'
           panel.appendChild(link)
         }
         details.append(summary, panel)
         about.replaceWith(details)
+
+        for (const link of menu.querySelectorAll('a[href]')) {
+          if (!(link instanceof HTMLAnchorElement)) continue
+          if (details.contains(link)) continue
+          const path = new URL(link.href, location.origin).pathname
+          setLabel(link, labels.get(path))
+        }
 
         document.addEventListener('click', (event) => {
           if (!(event.target instanceof Node)) return

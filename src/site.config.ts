@@ -7,7 +7,7 @@ export const theme: ThemeUserConfig = {
   /** Will be used in index page & copyright declaration */
   author: 'BoHuYeShan',
   /** Description metadata for your website. Can be used in page metadata. */
-  description: '生物技术出身，做 AI 工程与生物信息交叉。记录从生物学问题到工程实现的路线：数据、模型、Agent 与工具链；以项目、方法和跨专业路径为主。',
+  description: '生物技术出身，做 AI 工程、Agent 系统与计算工具；生物信息是其中一个领域。记录系统、数据、模型与工具链的项目实现。',
   /** The default favicon for your site which should be a path to an image in the `public/` directory. */
   favicon: '/favicon/favicon.ico',
   /** The default social card image for your site which should be a path to an image in the `public/` directory. */

@@ -5,39 +5,31 @@ import { caseIndex } from '../../data/cases'
 
 const proof = [
   { value: '2026.12.05', label: 'OS release', note: 'ISO 5.54 GB' },
+  { value: 'v1.5.27', label: 'Zeta', note: 'terminal-first' },
   { value: 'v1.1.5', label: 'Bio SDK', note: 'Bioconda' },
-  { value: '0.1.0', label: 'Python SDK', note: 'PyPI' },
-  { value: '166,700', label: 'flygo', note: 'neurons · 25.58M synapses' }
-]
-
-const experiments = [
-  {
-    label: 'linxira-knowledge-base',
-    href: 'https://github.com/Linxira-OS/linxira-knowledge-base',
-    note: '本地/团队知识库'
-  },
-  {
-    label: 'openagent-labforge-bio',
-    href: 'https://github.com/BOHUYESHAN-APB/openagent-labforge-bio',
-    note: '生信 Agent harness'
-  }
+  { value: '0.1.0', label: 'Python SDK', note: 'PyPI' }
 ]
 
 const meta = {
-  title: '项目案例',
+  title: '开源项目',
   description:
-    'Linxira OS、Linxira Bio SDK、Zeta、flygo 与生信视觉项目的案例档案：问题、约束、系统、交付与可核验证据。'
+    '开源项目与 OBC 交付：系统、Agent、知识库、数据管线与计算工具；生物信息只是其中一个领域。'
 }
 ---
 
 <BaseLayout {meta} bodyClass='case-page'>
   <main class='case-shell'>
     <header>
-      <p class='case-eyebrow'>Selected work / 项目案例</p>
-      <h1 class='case-display'>把生物学问题做成能跑的系统</h1>
+      <p class='case-eyebrow'>Open source / 开源项目</p>
+      <h1 class='case-display'>把复杂问题做成能跑的系统</h1>
       <p class='case-lede'>
-        从数据管线、模型到工作站和 Agent 工具链。每个案例都留下问题、约束、交付物和可核验的链接；不写形容词，写它是怎么跑起来的。
+        从系统、Agent、数据管线到工作站和工具链。生物信息只是其中一个领域；传统工科、计算机和企业内部系统，同样按问题、约束、交付和维护来做。每个案例都留下可核验的链接。
       </p>
+
+      <nav class='case-subnav' aria-label='案例分类'>
+        <a href='/cases/' aria-current='page'>开源项目</a>
+        <a href='/obc/' data-astro-prefetch>OBC 交付 →</a>
+      </nav>
 
       <dl class='case-proof' aria-label='当前项目快照'>
         {
@@ -57,7 +49,7 @@ const meta = {
     <section class='case-section' aria-labelledby='case-index-title'>
       <div class='case-section-head'>
         <h2 id='case-index-title'>索引</h2>
-        <span>01—06 / selected cases</span>
+        <span>01—04 / open source</span>
       </div>
 
       <ol class='case-list'>
@@ -90,28 +82,8 @@ const meta = {
       </ol>
 
       <p class='case-note'>
-        索引里的外部链接直接去 GitHub 或项目官网；前两项有完整的案例详情页。案例页不是产品文档的镜像，产品细节和下载以各项目官网为准。
+        索引只保留四个开源项目；Linxira OS 和 Bio SDK 有完整的案例详情页，知识库与 Zeta 先链到仓库。案例页不是产品文档的镜像，产品细节和下载以各项目官网为准。
       </p>
-    </section>
-
-    <section class='case-section' aria-labelledby='case-more-title'>
-      <div class='case-section-head'>
-        <h2 id='case-more-title'>更多实验</h2>
-        <span>More experiments</span>
-      </div>
-      <p class='case-note'>没有进入案例正文的仓库和实验，放在这里作为可追溯的补充。</p>
-      <ul class='case-inline-list'>
-        {
-          experiments.map((item) => (
-            <li>
-              <a href={item.href} target='_blank' rel='noopener noreferrer'>
-                {item.label}
-              </a>
-              <span class='text-muted-foreground'> · {item.note}</span>
-            </li>
-          ))
-        }
-      </ul>
     </section>
 
     <section class='case-cta' aria-label='联系'>

@@ -578,3 +578,80 @@ body.case-page {
 html.dark body.case-page {
   background-color: #04060d;
 }
+
+/* Case family split: open-source / OBC */
+.case-subnav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid hsl(var(--border));
+  font-size: 0.82rem;
+}
+
+.case-subnav a {
+  color: hsl(var(--muted-foreground));
+  text-decoration: none;
+}
+
+.case-subnav a[aria-current='page'] {
+  color: hsl(var(--foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.case-subnav a:hover {
+  color: hsl(var(--primary));
+}
+
+.case-empty {
+  border-top: 1px solid hsl(var(--border));
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 1.25rem 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.obc-schema {
+  margin-top: 1.25rem;
+  border-top: 1px solid hsl(var(--border));
+}
+
+.obc-schema > div {
+  display: grid;
+  grid-template-columns: 2.2rem minmax(9rem, 0.7fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  align-items: baseline;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid hsl(var(--border));
+}
+
+.obc-schema > div > span {
+  color: hsl(var(--muted-foreground));
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+}
+
+.obc-schema strong {
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.obc-schema p {
+  margin: 0;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 639px) {
+  .obc-schema > div {
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+  }
+
+  .obc-schema p {
+    grid-column: 2;
+  }
+}

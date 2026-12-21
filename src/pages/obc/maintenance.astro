@@ -1,0 +1,114 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import '@/assets/styles/cases.css'
+
+const meta = {
+  title: 'OBC 维护策略',
+  description:
+    '交付即维护：维护文档、工单入口、Zeta Bot 自动复现与修复、人工审批、版本与回滚。不是零售后，是把售后变成可审计的修复流程。'
+}
+---
+
+<BaseLayout {meta} bodyClass='case-page'>
+  <main class='case-shell'>
+    <header>
+      <p class='case-eyebrow'>OBC / Maintenance</p>
+      <h1 class='case-display'>交付不是结束，是维护入口</h1>
+      <p class='case-lede'>
+        每个对外交付都带维护文档和一套工单入口。Zeta Bot 负责第一轮复现、补丁、测试和提交；人负责批准、发布和边界判断。
+      </p>
+      <nav class='case-subnav' aria-label='案例分类'>
+        <a href='/cases/' data-astro-prefetch>开源项目</a>
+        <a href='/obc/' data-astro-prefetch>OBC 交付</a>
+        <a href='/obc/maintenance/' aria-current='page'>维护策略</a>
+      </nav>
+    </header>
+
+    <div class='case-detail-body'>
+      <aside class='case-rail'>
+        <div class='case-rail-inner'>
+          <p class='case-rail-label'>In this policy</p>
+          <nav aria-label='维护策略章节'>
+            <a href='#bundle'>交付包</a>
+            <a href='#loop'>修复回路</a>
+            <a href='#boundary'>边界</a>
+            <a href='#version'>版本</a>
+            <a href='#sla'>响应与 SLA</a>
+            <a href='#honest'>不是零售后</a>
+          </nav>
+        </div>
+      </aside>
+
+      <article class='case-article'>
+        <section id='bundle'>
+          <h2>交付包里有什么</h2>
+          <p>每个项目在交付时附带一套维护材料，不把“售后”留成口头承诺：</p>
+          <ul>
+            <li>维护文档和维护负责人；</li>
+            <li>部署、升级、回滚的 Runbook；</li>
+            <li>验收清单和可重复的测试命令；</li>
+            <li>版本号、依赖锁定和交付快照；</li>
+            <li>工单入口：Issue 模板、邮件或合同约定的系统。</li>
+          </ul>
+        </section>
+
+        <section id='loop'>
+          <h2>Zeta Bot 的修复回路</h2>
+          <p>工单进入后，Bot 按固定回路处理，不直接改生产：</p>
+          <ul>
+            <li><strong>分流：</strong>读取工单，判断是缺陷、配置、依赖还是需求；</li>
+            <li><strong>复现：</strong>在隔离环境中跑测试、复现问题、收集证据；</li>
+            <li><strong>修复：</strong>提交补丁、补测试、跑回归，生成可审查的 PR；</li>
+            <li><strong>审批：</strong>人确认修复范围、风险和版本；</li>
+            <li><strong>发布：</strong>按版本流程合并、打 tag、写 release note。</li>
+          </ul>
+          <p>
+            这套机器人群的工程实践可以参考
+            <a href='/2026/11/04/2026-11-04-01-machine-crew/'>11-04 那篇</a>：重点不是“提交越多越好”，而是把修复动作变成可追踪、可回滚的流水线。
+          </p>
+        </section>
+
+        <section id='boundary'>
+          <h2>自动修复的边界</h2>
+          <p>Bot 不替客户做业务决定，也不默认拥有生产权限：</p>
+          <ul>
+            <li>可以自动处理：构建、依赖、测试、配置、明确的小 bug；</li>
+            <li>需要人确认：数据模型、权限、业务语义、生产数据变更；</li>
+            <li>不自动做：未授权的新功能、第三方系统改造、绕过验收的发布。</li>
+          </ul>
+          <p>所有动作留在分支、测试记录和审批日志里；没有证据的修复不算完成。</p>
+        </section>
+
+        <section id='version'>
+          <h2>版本与维护分支</h2>
+          <ul>
+            <li>交付版本使用明确的版本号或日期快照；</li>
+            <li>每个版本保留 release note、依赖清单和回滚点；</li>
+            <li>需要长期维护的项目保留维护分支；新功能走独立版本。</li>
+          </ul>
+        </section>
+
+        <section id='sla'>
+          <h2>响应与 SLA</h2>
+          <p>
+            响应时间、修复目标和维护窗口按合同约定，不在公共页面承诺一个对所有项目都成立的小时数。可以统一的是流程：每个工单都有归属、状态、证据和下一次动作。
+          </p>
+        </section>
+
+        <section id='honest'>
+          <h2>为什么不是“零售后”</h2>
+          <p>
+            Bot 降低的是重复响应和修复成本，不是责任。边界情况、生产事故、权限变更和客户自己的基础设施问题，仍然需要人介入。
+          </p>
+          <p>
+            所以维护策略的目标不是“卖完就不管”，而是：<strong>问题有入口、修复有证据、发布有审批、版本可回滚。</strong>
+          </p>
+        </section>
+      </article>
+    </div>
+
+    <p class='case-back'>
+      <a href='/obc/' data-astro-prefetch>← 返回 OBC 交付</a>
+    </p>
+  </main>
+</BaseLayout>
