@@ -579,7 +579,7 @@ html.dark body.case-page {
   background-color: #04060d;
 }
 
-/* Case family split: open-source / OBC */
+/* Case family split: open-source / OPC */
 .case-subnav {
   display: flex;
   align-items: center;
@@ -614,12 +614,12 @@ html.dark body.case-page {
   line-height: 1.8;
 }
 
-.obc-schema {
+.opc-schema {
   margin-top: 1.25rem;
   border-top: 1px solid hsl(var(--border));
 }
 
-.obc-schema > div {
+.opc-schema > div {
   display: grid;
   grid-template-columns: 2.2rem minmax(9rem, 0.7fr) minmax(0, 1.3fr);
   gap: 1rem;
@@ -628,18 +628,18 @@ html.dark body.case-page {
   border-bottom: 1px solid hsl(var(--border));
 }
 
-.obc-schema > div > span {
+.opc-schema > div > span {
   color: hsl(var(--muted-foreground));
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 0.65rem;
 }
 
-.obc-schema strong {
+.opc-schema strong {
   font-size: 0.88rem;
   font-weight: 500;
 }
 
-.obc-schema p {
+.opc-schema p {
   margin: 0;
   color: hsl(var(--muted-foreground));
   font-size: 0.84rem;
@@ -647,11 +647,11 @@ html.dark body.case-page {
 }
 
 @media (max-width: 639px) {
-  .obc-schema > div {
+  .opc-schema > div {
     grid-template-columns: 1.6rem minmax(0, 1fr);
   }
 
-  .obc-schema p {
+  .opc-schema p {
     grid-column: 2;
   }
 }

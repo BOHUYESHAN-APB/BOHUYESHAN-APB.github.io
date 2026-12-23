@@ -1,9 +1,9 @@
-export type ObcArticle = {
+export type OpcArticle = {
   label: string
   href?: string
 }
 
-export type ObcCase = {
+export type OpcCase = {
   slug: string
   number: string
   clientLabel: string
@@ -13,7 +13,7 @@ export type ObcCase = {
   deliverables: string[]
   version: string
   maintenance: string
-  articles: ObcArticle[]
+  articles: OpcArticle[]
   status: string
 }
 
@@ -21,4 +21,4 @@ export type ObcCase = {
  * Keep this empty until a case is cleared for publication.
  * Client names, data, account details and production screenshots must be removed.
  */
-export const obcCases: ObcCase[] = []
+export const opcCases: OpcCase[] = []

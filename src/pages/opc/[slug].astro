@@ -1,23 +1,23 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import '@/assets/styles/cases.css'
-import { obcCases } from '../../data/obc'
-import type { ObcCase } from '../../data/obc'
+import { opcCases } from '../../data/opc'
+import type { OpcCase } from '../../data/opc'
 
 export function getStaticPaths() {
-  return obcCases.map((item) => ({
+  return opcCases.map((item) => ({
     params: { slug: item.slug },
     props: { item }
   }))
 }
 
 interface Props {
-  item: ObcCase
+  item: OpcCase
 }
 
 const { item } = Astro.props
 const meta = {
-  title: `${item.clientLabel} · OBC 交付案例`,
+  title: `${item.clientLabel} · OPC 交付案例`,
   description: item.problem
 }
 ---
@@ -26,7 +26,7 @@ const meta = {
   <main class='case-shell'>
     <header class='case-detail-head'>
       <div>
-        <p class='case-eyebrow'>OBC {item.number} / {item.sector}</p>
+        <p class='case-eyebrow'>OPC {item.number} / {item.sector}</p>
         <h1 class='case-detail-title'>{item.clientLabel}</h1>
         <p class='case-detail-subtitle'>{item.problem}</p>
       </div>
@@ -57,7 +57,7 @@ const meta = {
         <section id='maintenance'>
           <h2>维护策略</h2>
           <p>{item.maintenance}</p>
-          <p><a href='/obc/maintenance/'>完整维护方案 →</a></p>
+          <p><a href='/opc/maintenance/'>完整维护方案 →</a></p>
         </section>
         <section id='articles'>
           <h2>具体文章</h2>
@@ -72,6 +72,6 @@ const meta = {
       </article>
     </div>
 
-    <p class='case-back'><a href='/obc/' data-astro-prefetch>← 返回 OBC 交付</a></p>
+    <p class='case-back'><a href='/opc/' data-astro-prefetch>← 返回 OPC 交付</a></p>
   </main>
 </BaseLayout>

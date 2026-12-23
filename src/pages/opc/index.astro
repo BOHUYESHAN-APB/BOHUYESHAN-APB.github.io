@@ -1,10 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import '@/assets/styles/cases.css'
-import { obcCases } from '../../data/obc'
+import { opcCases } from '../../data/opc'
 
 const meta = {
-  title: 'OBC 交付案例',
+  title: 'OPC 交付案例',
   description:
     '经过脱敏的对外交付案例：问题、交付成果、交付版本、相关文章与维护策略。客户名称、数据和生产环境不公开。'
 }
@@ -13,7 +13,7 @@ const meta = {
 <BaseLayout {meta} bodyClass='case-page'>
   <main class='case-shell'>
     <header>
-      <p class='case-eyebrow'>OBC / Client delivery</p>
+      <p class='case-eyebrow'>OPC / Client delivery</p>
       <h1 class='case-display'>交付案例：问题、版本与维护</h1>
       <p class='case-lede'>
         这里放已经脱敏的对外交付。只写问题、交付物、版本和维护策略；客户名称、账号、生产数据、内部截图都不公开。案例能不能写，先看客户是否允许，再看脱敏是否彻底。
@@ -22,22 +22,22 @@ const meta = {
 
       <nav class='case-subnav' aria-label='案例分类'>
         <a href='/cases/' data-astro-prefetch>开源项目</a>
-        <a href='/obc/' aria-current='page'>OBC 交付</a>
+        <a href='/opc/' aria-current='page'>OPC 交付</a>
       </nav>
     </header>
 
-    <section class='case-section' aria-labelledby='obc-index-title'>
+    <section class='case-section' aria-labelledby='opc-index-title'>
       <div class='case-section-head'>
-        <h2 id='obc-index-title'>案例索引</h2>
-        <span>Sanitized / OBC</span>
+        <h2 id='opc-index-title'>案例索引</h2>
+        <span>Sanitized / OPC</span>
       </div>
 
       {
-        obcCases.length > 0 ? (
+        opcCases.length > 0 ? (
           <ol class='case-list'>
-            {obcCases.map((item) => (
+            {opcCases.map((item) => (
               <li>
-                <a class='case-row' href={`/obc/${item.slug}/`} data-astro-prefetch>
+                <a class='case-row' href={`/opc/${item.slug}/`} data-astro-prefetch>
                   <span class='case-row-number'>{item.number}</span>
                   <span>
                     <p class='case-row-kicker'>
@@ -65,12 +65,12 @@ const meta = {
       }
     </section>
 
-    <section class='case-section' aria-labelledby='obc-fields-title'>
+    <section class='case-section' aria-labelledby='opc-fields-title'>
       <div class='case-section-head'>
-        <h2 id='obc-fields-title'>每个案例写什么</h2>
+        <h2 id='opc-fields-title'>每个案例写什么</h2>
         <span>Case schema</span>
       </div>
-      <div class='obc-schema'>
+      <div class='opc-schema'>
         <div>
           <span>01</span>
           <strong>我们解决的问题</strong>
@@ -99,9 +99,9 @@ const meta = {
       </div>
     </section>
 
-    <section class='case-section' aria-labelledby='obc-maintenance-title'>
+    <section class='case-section' aria-labelledby='opc-maintenance-title'>
       <div class='case-section-head'>
-        <h2 id='obc-maintenance-title'>维护策略</h2>
+        <h2 id='opc-maintenance-title'>维护策略</h2>
         <span>Delivery includes maintenance</span>
       </div>
       <p class='case-note'>
@@ -114,7 +114,7 @@ const meta = {
         <li>人工审批与发布</li>
       </ul>
       <p class='case-note'>
-        <a href='/obc/maintenance/' data-astro-prefetch>完整维护方案 →</a>
+        <a href='/opc/maintenance/' data-astro-prefetch>完整维护方案 →</a>
       </p>
     </section>
 

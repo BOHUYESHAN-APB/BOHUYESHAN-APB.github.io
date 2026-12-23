@@ -3,7 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import '@/assets/styles/cases.css'
 
 const meta = {
-  title: 'OBC 维护策略',
+  title: 'OPC 维护策略',
   description:
     '交付即维护：维护文档、工单入口、Zeta Bot 自动复现与修复、人工审批、版本与回滚。不是零售后，是把售后变成可审计的修复流程。'
 }
@@ -12,15 +12,15 @@ const meta = {
 <BaseLayout {meta} bodyClass='case-page'>
   <main class='case-shell'>
     <header>
-      <p class='case-eyebrow'>OBC / Maintenance</p>
+      <p class='case-eyebrow'>OPC / Maintenance</p>
       <h1 class='case-display'>交付不是结束，是维护入口</h1>
       <p class='case-lede'>
         每个对外交付都带维护文档和一套工单入口。Zeta Bot 负责第一轮复现、补丁、测试和提交；人负责批准、发布和边界判断。
       </p>
       <nav class='case-subnav' aria-label='案例分类'>
         <a href='/cases/' data-astro-prefetch>开源项目</a>
-        <a href='/obc/' data-astro-prefetch>OBC 交付</a>
-        <a href='/obc/maintenance/' aria-current='page'>维护策略</a>
+        <a href='/opc/' data-astro-prefetch>OPC 交付</a>
+        <a href='/opc/maintenance/' aria-current='page'>维护策略</a>
       </nav>
     </header>
 
@@ -108,7 +108,7 @@ const meta = {
     </div>
 
     <p class='case-back'>
-      <a href='/obc/' data-astro-prefetch>← 返回 OBC 交付</a>
+      <a href='/opc/' data-astro-prefetch>← 返回 OPC 交付</a>
     </p>
   </main>
 </BaseLayout>
