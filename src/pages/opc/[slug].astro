@@ -5,10 +5,12 @@ import { opcCases } from '../../data/opc'
 import type { OpcCase } from '../../data/opc'
 
 export function getStaticPaths() {
-  return opcCases.map((item) => ({
-    params: { slug: item.slug },
-    props: { item }
-  }))
+  return opcCases
+    .filter((item) => item.phase === 'delivered')
+    .map((item) => ({
+      params: { slug: item.slug },
+      props: { item }
+    }))
 }
 
 interface Props {
